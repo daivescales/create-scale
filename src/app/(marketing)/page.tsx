@@ -3,7 +3,6 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Hero } from "@/components/sections/Hero";
 import { Inside } from "@/components/sections/Inside";
 import { Offer } from "@/components/sections/Offer";
-import { Story } from "@/components/sections/Story";
 import { site } from "@/content/site";
 
 export default function Home() {
@@ -31,7 +30,6 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <Story />
       <Inside />
       <Offer />
       <FAQ />

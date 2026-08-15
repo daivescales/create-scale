@@ -15,7 +15,6 @@ type LoginPageProps = {
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const { error, next } = await searchParams;
-  const checkout = process.env.NEXT_PUBLIC_WHOP_CHECKOUT_URL;
   const startHref = next
     ? `/api/auth/whop/start?next=${encodeURIComponent(next)}`
     : "/api/auth/whop/start";
@@ -41,14 +40,12 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             <div className="mt-5 rounded-[10px] border border-red/40 bg-red-wash px-4 py-3 text-[13.5px] text-ink">
               <p className="font-semibold">{site.ui.login.noAccessTitle}</p>
               <p className="mt-1 text-ink">{site.ui.login.noAccessBody}</p>
-              {checkout ? (
-                <a
-                  href={checkout}
-                  className="mt-3 inline-block text-red-ink underline-offset-2 hover:underline"
-                >
-                  {site.ui.login.getAccess}
-                </a>
-              ) : null}
+              <a
+                href="/checkout"
+                className="mt-3 inline-block text-red-ink underline-offset-2 hover:underline"
+              >
+                {site.ui.login.getAccess}
+              </a>
             </div>
           ) : null}
 
@@ -68,11 +65,9 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       </TraceBorder>
       <p className="mt-6 text-center text-[13.5px] text-ink">
         {site.ui.login.noAccessYet}{" "}
-        {checkout ? (
-          <a href={checkout} className="text-ink underline-offset-2 hover:underline">
-            {site.ui.login.getAccess}
-          </a>
-        ) : null}
+        <a href="/checkout" className="text-ink underline-offset-2 hover:underline">
+          {site.ui.login.getAccess}
+        </a>
       </p>
     </>
   );

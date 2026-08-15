@@ -19,7 +19,7 @@ export function StoryPortrait() {
         </div>
       ) : (
         <Image
-          src={site.story.photo}
+          src={site.whoAmI.photo}
           alt={site.brand.author}
           fill
           sizes="(min-width: 900px) 380px, 100vw"

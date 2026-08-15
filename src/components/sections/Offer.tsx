@@ -4,10 +4,9 @@ import { Section } from "@/components/ui/Section";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { site } from "@/content/site";
 import { priceParts } from "@/lib/money";
-import { Check, Lock } from "lucide-react";
+import { Check, Info, Lock } from "lucide-react";
 
 export function Offer() {
-  const checkout = process.env.NEXT_PUBLIC_WHOP_CHECKOUT_URL;
   const parts = priceParts(site.offer.price, site.offer.currency);
 
   return (
@@ -56,20 +55,17 @@ export function Offer() {
               ))}
             </Stagger>
             <div className="mt-[26px]">
-              {checkout ? (
-                <Button variant="primary" size="lg" block href={checkout}>
-                  {site.offer.cta}
-                </Button>
-              ) : process.env.NODE_ENV !== "production" ? (
-                <p className="rounded-[10px] border border-red/40 bg-red-wash px-4 py-3 text-[13.5px] text-ink">
-                  NEXT_PUBLIC_WHOP_CHECKOUT_URL is missing.
-                </p>
-              ) : (
-                <Button variant="primary" size="lg" block disabled>
-                  {site.offer.cta}
-                </Button>
-              )}
+              <Button variant="primary" size="lg" block href="/checkout">
+                {site.offer.cta}
+              </Button>
             </div>
+            <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[13px] font-semibold text-ink">
+              <Info size={13} />
+              {site.offer.refund}
+            </p>
+            <p className="mx-auto mt-1.5 max-w-[380px] text-center text-[12.5px] text-ink">
+              {site.offer.refundDetail}
+            </p>
             <p className="mt-4 flex items-center justify-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
               <Lock size={11} />
               {site.offer.secure}

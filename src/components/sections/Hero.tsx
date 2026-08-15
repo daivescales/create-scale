@@ -26,7 +26,7 @@ export function Hero() {
           as="h1"
           text={site.hero.headline}
           accentWord={site.hero.accentWord}
-          className="mx-auto mt-5 max-w-[15.5ch] font-display text-[clamp(2.3rem,5.4vw,4.05rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-balance text-ink"
+          className="mx-auto mt-5 max-w-[17ch] font-display text-[clamp(2.3rem,5.4vw,4.05rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-balance text-ink"
         />
         <Reveal delay={0.08}>
           <p className="mx-auto mt-5 max-w-[568px] text-[16.5px] leading-[1.66] text-balance text-ink md:text-[17.5px]">
