@@ -1,4 +1,4 @@
-import { GlowBorder } from "@/components/motion";
+import { TraceBorder } from "@/components/motion";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
 import { ArrowRight } from "lucide-react";
@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
   return (
     <>
-      <GlowBorder
+      <TraceBorder
         radius="20px"
         inner="18px"
         speed={10}
@@ -65,7 +65,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             </Button>
           </div>
         </div>
-      </GlowBorder>
+      </TraceBorder>
       <p className="mt-6 text-center text-[13.5px] text-ink">
         {site.ui.login.noAccessYet}{" "}
         {checkout ? (

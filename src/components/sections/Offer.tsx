@@ -1,4 +1,4 @@
-import { GlowBorder, SplitText, Stagger, StaggerItem } from "@/components/motion";
+import { SplitText, Stagger, StaggerItem, TraceBorder } from "@/components/motion";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -24,10 +24,10 @@ export function Offer() {
         }
       />
       <div className="mx-auto max-w-[600px]">
-        <GlowBorder
+        <TraceBorder
           radius="22px"
           inner="20px"
-          speed={6.5}
+          speed={9}
           innerClassName="bg-card"
         >
           <div className="p-8 md:p-10">
@@ -75,7 +75,7 @@ export function Offer() {
               {site.offer.secure}
             </p>
           </div>
-        </GlowBorder>
+        </TraceBorder>
       </div>
     </Section>
   );

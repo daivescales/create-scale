@@ -12,6 +12,7 @@
   --color-red-hot: #c81719;
   --color-red-glow: #ff3b30;
   --color-red-wash: #fff1f1;
+  --color-red-trace: rgba(232, 39, 42, 0.22);
 
   --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -32,7 +33,13 @@
   inherits: false;
 }
 
-@keyframes spin-border {
+@property --draw {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: false;
+}
+
+@keyframes border-trace {
   to {
     --angle: 360deg;
   }
@@ -84,6 +91,20 @@
   100% {
     transform: translateY(220%);
   }
+}
+
+/* Module card border: draws clockwise from the top-left on hover, undraws on leave.
+   Registered custom properties are transitionable in Chromium, Safari and Firefox 128+.
+   Where they aren't, the ring simply snaps on — acceptable degradation, do not add a fallback. */
+.card-border {
+  --draw: 0;
+  transition: --draw 0.55s var(--ease-brand);
+}
+.group:hover .card-border {
+  --draw: 1;
+}
+.group:not(:hover) .card-border {
+  transition-duration: 0.4s;
 }
 
 .balance {

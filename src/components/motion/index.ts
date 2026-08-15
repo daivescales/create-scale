@@ -1,4 +1,4 @@
-export { GlowBorder } from "./GlowBorder";
+export { TraceBorder } from "./TraceBorder";
 export { Reveal } from "./Reveal";
 export { ScrollProgress } from "./ScrollProgress";
 export { SplitText } from "./SplitText";

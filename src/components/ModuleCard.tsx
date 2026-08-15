@@ -45,12 +45,33 @@ export function ModuleCard({
   return (
     <article
       className={cn(
-        "flex flex-col overflow-hidden rounded-[14px] border border-line bg-card shadow-sm",
-        "transition-[transform,box-shadow,border-color] duration-300 ease-brand",
-        "hover:-translate-y-[3px] hover:border-ink/20 hover:shadow-md",
+        "group relative flex flex-col overflow-hidden rounded-[14px] bg-card shadow-sm",
+        "transition-[transform,box-shadow] duration-300 ease-brand",
+        "hover:-translate-y-[3px] hover:shadow-[0_10px_30px_-12px_rgba(232,39,42,.35)]",
         className,
       )}
     >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] p-px"
+        style={{
+          background: "var(--color-line)",
+          WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+          WebkitMaskComposite: "xor",
+          maskComposite: "exclude",
+        }}
+      />
+      <div
+        aria-hidden
+        className="card-border pointer-events-none absolute inset-0 z-10 rounded-[inherit] p-px"
+        style={{
+          background:
+            "conic-gradient(from -45deg, #E8272A 0turn, #E8272A calc(var(--draw) * 1turn), transparent calc(var(--draw) * 1turn))",
+          WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+          WebkitMaskComposite: "xor",
+          maskComposite: "exclude",
+        }}
+      />
       <div className="relative flex aspect-[16/9.6] flex-col items-center justify-center overflow-hidden p-4 text-center">
         {card.image ? (
           <Image
