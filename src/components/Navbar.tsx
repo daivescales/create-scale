@@ -29,7 +29,7 @@ export function Navbar({ checkoutMode = false }: { checkoutMode?: boolean }) {
         )}
       >
         <nav className="mx-auto flex h-full max-w-[1120px] items-center justify-between px-[22px] md:px-8 max-[430px]:gap-2">
-          <Wordmark className="tracking-[-0.042em] text-ink" />
+          <Wordmark />
           {checkoutMode ? (
             <Link
               href="/"

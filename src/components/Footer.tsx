@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="border-t border-white/[0.09] bg-ink text-white">
       <div className="mx-auto grid max-w-[1120px] gap-10 px-[22px] py-14 md:grid-cols-[2fr_1fr_1fr] md:px-8">
         <div>
-          <Wordmark className="text-[19px] text-white" />
+          <Wordmark className="text-white" />
           <p className="mt-3 max-w-[300px] text-[13.5px] leading-relaxed text-white/[0.86]">
             {site.footer.blurb}
           </p>

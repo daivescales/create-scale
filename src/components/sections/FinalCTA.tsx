@@ -1,3 +1,4 @@
+import { Mark } from "@/components/Mark";
 import { SplitText } from "@/components/motion";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
@@ -10,6 +11,9 @@ export function FinalCTA() {
         className="pointer-events-none absolute -bottom-[230px] left-1/2 h-[450px] w-[min(880px,140vw)] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(232,39,42,.35),transparent_62%)]"
       />
       <div className="relative mx-auto max-w-[720px] px-[22px] md:px-8">
+        <div className="mb-7 flex justify-center text-white">
+          <Mark className="h-9" />
+        </div>
         <SplitText
           as="h2"
           text={site.final.headline}

@@ -1,3 +1,4 @@
+import { MARK_RED, MARK_SECONDARY, MARK_VIEWBOX } from "@/lib/mark";
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
 
@@ -55,17 +56,29 @@ export default async function OpengraphImage() {
             background: "#D91F22",
           }}
         />
-        <div
-          style={{
-            display: "flex",
-            fontSize: 88,
-            fontWeight: 800,
-            letterSpacing: -3,
-            color: "#0B0B0C",
-            fontFamily: font ? "Inter Tight" : "ui-sans-serif, system-ui, sans-serif",
-          }}
-        >
-          Create<span style={{ color: "#D91F22" }}>&</span>Scale
+        <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
+          <svg
+            width="64"
+            height="83"
+            viewBox={MARK_VIEWBOX}
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <polygon fill="#E8272A" points={MARK_RED} />
+            <polygon fill="#0B0B0C" points={MARK_SECONDARY} />
+          </svg>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 88,
+              fontWeight: 800,
+              letterSpacing: -3,
+              color: "#0B0B0C",
+              fontFamily: font ? "Inter Tight" : "ui-sans-serif, system-ui, sans-serif",
+            }}
+          >
+            Create<span style={{ color: "#D91F22" }}>&</span>Scale
+          </div>
         </div>
         <div
           style={{

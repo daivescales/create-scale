@@ -1,3 +1,4 @@
+import { Mark } from "@/components/Mark";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
@@ -12,11 +13,14 @@ export function Wordmark({
     <Link
       href={href}
       className={cn(
-        "font-display font-extrabold tracking-[-0.042em] text-[19px] text-ink max-[430px]:text-[17px]",
+        "inline-flex items-center gap-2 whitespace-nowrap text-ink max-[430px]:gap-[7px]",
         className,
       )}
     >
-      Create<span className="text-red-ink">&amp;</span>Scale
+      <Mark className="h-[22px] max-[430px]:h-[19px]" />
+      <span className="font-display text-[19px] font-extrabold tracking-[-0.042em] max-[430px]:text-[17px]">
+        Create<span className="text-red-ink">&amp;</span>Scale
+      </span>
     </Link>
   );
 }
