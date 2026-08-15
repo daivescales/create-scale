@@ -31,6 +31,7 @@ step-by-step. If a section would let someone do it for free, the copy is wrong.
 --red-hot   #C81719   hover / pressed
 --red-glow  #FF3B30   bright stop inside gradients ONLY — never a text or fill colour
 --red-wash  #FFF1F1   the "Included" pill background
+--red-trace rgba(232,39,42,.22)   the permanent base ring under TraceBorder
 
 **NO GREY TEXT. ANYWHERE.** Every piece of text on a light background is `--ink` (#0B0B0C) — body
 copy, captions, mono labels, footnotes, all of it. There is no `--ink-2` and no `--ink-3` in this
@@ -48,6 +49,22 @@ Never introduce blue, purple, teal, green or amber. Never use default Tailwind p
 **No smooth scrolling.** Do not install or import Lenis, Locomotive, or any scroll-smoothing library.
 Do not set `scroll-behavior: smooth` on `html` or anywhere else. Anchor jumps are instant.
 Sections keep `scroll-margin-top: 84px` so anchors don't land under the fixed nav.
+
+## Selling model — self-serve only
+There is no call, no application, no contact form, no "book a demo", no email capture, and no lead
+magnet anywhere on this site. The only conversion action is buying. Daive does not speak to anyone
+before they purchase — all contact happens inside the paid Discord afterwards. Never write copy that
+implies a conversation, a consultation, a discovery call, an application review, or a waitlist.
+Every CTA on the site goes to `/checkout`.
+
+## Refunds
+All sales are final. The no-refund policy must appear in three places and must never be softened,
+contradicted, or hedged with "satisfaction guaranteed" style language anywhere:
+  1. the offer card on the landing page,
+  2. the `/checkout` order summary, directly above the pay button,
+  3. the Terms of Service.
+The ONE permitted qualification is the EU/EEA/UK statutory right of withdrawal, which is stated
+plainly wherever the policy appears. Do not invent any other exception.
 
 ## Type
 - Display: `font-display` = Inter Tight 800, `tracking-[-0.033em]`, `leading-[1.03]`.
@@ -82,7 +99,12 @@ Unverified values are marked `// EDIT:`.
 ## Motion — present but restrained
 - Reveals use the primitives in `src/components/motion/`. Ease `[0.16,1,0.3,1]`, duration 0.6s,
   stagger 0.06s, `viewport={{ once: true, margin: "-60px" }}`.
-- The one loud element is the rotating conic border on the VSL and the offer card.
+- Two distinct border treatments, and only these two:
+  **TraceBorder** — the VSL, the offer card and the checkout summary. A permanent faint red ring with
+  two bright comets running the perimeter. Slow (9s per lap). Never a full-sweep conic gradient.
+  **CardBorder** — the module cards. No red at rest; the ring draws itself clockwise from the
+  top-left on hover and undraws on leave.
+  Do not apply TraceBorder to cards or CardBorder to the VSL.
 - Only animate `transform`, `opacity`, `filter`, `clip-path`. Three whitelisted exceptions:
   the `--angle` custom property driving the rotating border, accordion panel `height` inside
   AnimatePresence, and `stroke-dasharray` on the course progress rings.
@@ -92,3 +114,5 @@ Unverified values are marked `// EDIT:`.
 Grey text on a light background · any smooth-scroll library · lorem ipsum · `any` types ·
 console errors or hydration warnings · a section that teaches the business model · a second
 price or a fake anchor · white text on `--red` · a new section nobody asked for.
+· a full-sweep rotating conic border (that was v3, it is gone) · any CTA that isn't "buy" ·
+· a refund, guarantee or money-back claim ·
