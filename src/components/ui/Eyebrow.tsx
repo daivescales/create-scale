@@ -21,7 +21,7 @@ export function Eyebrow({ children, dot = true, className }: EyebrowProps) {
           className="h-1.5 w-1.5 rounded-full bg-red [animation:pulse-dot_2s_ease-in-out_infinite]"
         />
       ) : null}
-      <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-3">
+      <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
         {children}
       </span>
     </span>

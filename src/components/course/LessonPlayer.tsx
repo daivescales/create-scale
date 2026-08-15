@@ -69,7 +69,7 @@ export function LessonPlayer({ lessonId, videoUrl }: LessonPlayerProps) {
           </p>
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 h-px bg-red/50 [animation:scroll-cue_3.6s_linear_infinite]"
+            className="pointer-events-none absolute inset-x-0 h-px bg-red/50 [animation:scanline_3.6s_linear_infinite]"
           />
         </div>
       ) : embed ? (

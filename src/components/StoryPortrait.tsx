@@ -9,11 +9,11 @@ export function StoryPortrait() {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] border border-line shadow-lg">
+    <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line shadow-lg">
       {failed ? (
         <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#1a1a1c] to-ink">
           <ImageIcon className="text-white/30" size={32} />
-          <p className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.16em] text-white/[0.36]">
+          <p className="mt-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-white/[0.42]">
             {site.ui.photoPlaceholder}
           </p>
         </div>

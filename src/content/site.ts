@@ -3,17 +3,20 @@ export type Cta = {
   href?: string;
 };
 
+export type InsideCard = {
+  label: string;
+  line1: string;
+  line2: string;
+  art: "a1" | "a2" | "a3" | "a4" | "a5" | "a6";
+  tex: "grid" | "diag" | "dots" | "rings";
+  title: string;
+  body: string;
+  image: string;
+};
+
 export type Site = {
-  brand: {
-    name: string;
-    author: string;
-    domain: string;
-    tagline: string;
-  };
-  nav: {
-    login: Cta;
-    cta: Cta;
-  };
+  brand: { name: string; author: string; domain: string };
+  nav: { login: Cta; cta: Cta };
   hero: {
     eyebrow: string;
     headline: string;
@@ -25,7 +28,6 @@ export type Site = {
     micro: readonly string[];
     video: { src: string; poster: string; embedUrl: string; duration: string };
   };
-  strip: readonly string[];
   story: {
     eyebrow: string;
     headline: string;
@@ -33,55 +35,24 @@ export type Site = {
     photo: string;
     paragraphs: readonly string[];
   };
-  withheld: {
-    eyebrow: string;
-    headline: string;
-    accentWord: string;
-    body: string;
-    isntLabel: string;
-    isnt: readonly string[];
-    isLabel: string;
-    is: string;
-  };
   inside: {
     eyebrow: string;
     headline: string;
     accentWord: string;
     sub: string;
-    modules: readonly { n: string; title: string; body: string }[];
-    bonus: { n: string; title: string; body: string };
+    cards: readonly InsideCard[];
+    pill: string;
   };
-  proof: {
-    eyebrow: string;
-    headline: string;
-    accentWord: string;
-    warning: string;
-    items: readonly {
-      quote: string;
-      name: string;
-      handle: string;
-      avatar: string;
-    }[];
-  };
-  steps: {
-    eyebrow: string;
-    headline: string;
-    accentWord: string;
-    items: readonly { n: string; title: string; body: string }[];
-  };
-  pricing: {
+  offer: {
     eyebrow: string;
     headline: string;
     accentWord: string;
     price: number;
-    compareAt: number;
     currency: string;
-    hidePrice: boolean;
     note: string;
-    includes: readonly string[];
-    cta: { label: string };
+    includes: readonly { lead: string; rest: string }[];
+    cta: string;
     secure: string;
-    guarantee: string;
   };
   faq: {
     eyebrow: string;
@@ -98,9 +69,9 @@ export type Site = {
   footer: {
     blurb: string;
     socials: readonly { label: string; href: string }[];
-    columnHeadings: { follow: string; legal: string };
-    copyright: string;
     legal: readonly { label: string; href: string }[];
+    headings: { follow: string; legal: string };
+    copyright: string;
     disclaimer: string;
   };
   ui: {
@@ -115,7 +86,6 @@ export type Site = {
     startHere: string;
     logOut: string;
     community: string;
-    applicationOnly: string;
     login: {
       heading: string;
       sub: string;
@@ -134,122 +104,80 @@ export const site = {
     name: "Create&Scale",
     author: "Daive",
     domain: "https://createandscale.co", // EDIT
-    tagline: "You're watching the wrong side of the screen.",
   },
 
   nav: {
     login: { label: "Log in", href: "/login" },
-    cta: { label: "Get Access", href: "#pricing" },
+    cta: { label: "Get Access", href: "#offer" },
   },
 
   hero: {
     eyebrow: "Create&Scale · by Daive",
     headline: "You're watching the wrong side of the screen.",
     accentWord: "wrong",
-    sub: "I was a lazy Fortnite kid until YouTube opened my eyes to what people were really making online. What I do now isn't on this page. It's in the video.",
-    primaryCta: { label: "Get Access", href: "#pricing" },
+    sub: "I was a lazy Fortnite kid until YouTube showed me what people were really making online. What I do now isn't on this page — it's in the video.",
+    primaryCta: { label: "Get Access — $750", href: "#offer" },
     secondaryCta: { label: "What's inside", href: "#inside" },
     videoBadge: "Watch this before anything else",
-    micro: ["Instant access", "Log in with Whop", "No experience needed"],
+    micro: ["Unlimited access", "1:1 mentorship included", "Log in with Whop"],
     video: { src: "/vsl.mp4", poster: "/vsl-poster.jpg", embedUrl: "", duration: "12:41" }, // EDIT: your VSL
   },
 
-  strip: [
-    "Built with Cursor",
-    "Payments on Whop",
-    "Shipped on Vercel",
-    "No code written by hand",
-    "This page was built in a day", // EDIT: keep only if true
-  ],
-
   story: {
-    eyebrow: "Who's talking",
+    eyebrow: "Who's teaching you",
     headline: "I was a lazy Fortnite kid.",
     accentWord: "lazy",
     photo: "/daive.jpg", // EDIT: a real photo of you
     paragraphs: [
-      "For a long time my whole day was a game. I wasn't building anything, I wasn't learning anything, and I was fine with that.",
-      "Then I started messing with YouTube. Not to be famous — just to see what would happen. What I found instead was the thing nobody tells you at that age: there is an absurd amount of money moving through the internet, and almost none of it reaches the people watching.",
-      "So I stopped watching. Everything inside Create&Scale came out of what happened next.",
+      "For a long time my whole day was a game. I wasn't building anything and I was fine with that.",
+      "Then I tried YouTube — not to be famous, just to see what happened. It opened my eyes to how much money was actually moving through online business, and how little of it reaches the people watching.",
+      "So I stopped watching. Create&Scale is everything I worked out after that, handed to you directly.",
     ],
-  },
-
-  withheld: {
-    eyebrow: "Before you ask",
-    headline: "I'm not going to explain it here.",
-    accentWord: "not",
-    body: "If I laid the whole thing out on a landing page there'd be nothing left to sell you, and it would be copied by Tuesday. So here's the honest version: the video tells you what it is. This page only tells you whether you're the right person for it.",
-    isntLabel: "What it isn't",
-    isnt: [
-      "Dropshipping",
-      "Print on demand",
-      "Trading anything",
-      "Affiliate spam",
-      "Posting daily and hoping",
-      "Anything that needs you on camera",
-    ],
-    isLabel: "What it is",
-    is: "One skill, learned once, pointed at people who already have [[redacted]] everyone else spends years trying to build.",
   },
 
   inside: {
     eyebrow: "What's inside",
-    headline: "Six modules. No filler.",
-    accentWord: "No",
-    sub: "Named, not explained. You'll understand exactly what each one is about ninety seconds into the video.",
-    modules: [
-      { n: "01", title: "The Reset", body: "What to stop doing immediately, and why most people stay stuck at the same starting line for years." },
-      { n: "02", title: "The Signal", body: "How to spot the opening that everyone else scrolls straight past. This is the whole game." },
-      { n: "03", title: "The Approach", body: "Getting a yes from people who ignore almost everyone. Word for word." },
-      { n: "04", title: "The Build", body: "Turning a yes into something finished and live in days, not months." },
-      { n: "05", title: "The Payday", body: "The part almost everyone gets wrong, and why it decides whether this is a job or an asset." },
-      { n: "06", title: "The Compound", body: "What changes when you stop doing this one at a time." },
+    headline: "Everything, for one price.",
+    accentWord: "one",
+    sub: "Named, not explained. The video walks you through exactly what each one covers.",
+    cards: [
+      { label: "Module 1", line1: "Client", line2: "Selection", art: "a1", tex: "grid",
+        title: "Client Selection",
+        body: "Who is actually worth building for — and who will waste three weeks of your life.", image: "" },
+      { label: "Module 2", line1: "The", line2: "Approach", art: "a2", tex: "diag",
+        title: "The Approach",
+        body: "Getting a yes from people who ignore almost everyone. Word for word.", image: "" },
+      { label: "Module 3", line1: "Product", line2: "Build", art: "a3", tex: "dots",
+        title: "The Product Build",
+        body: "Turning a yes into a finished digital product their brand can actually sell.", image: "" },
+      { label: "Module 4", line1: "The", line2: "Payday", art: "a4", tex: "rings",
+        title: "The Payday",
+        body: "The part almost everyone gets wrong — and why it decides whether this is a job or an asset.", image: "" },
+      { label: "Mentorship", line1: "1:1", line2: "Mentorship", art: "a5", tex: "dots",
+        title: "Direct Access To Me",
+        body: "Inside Discord. Bring me the deal, the build, or the thing that isn't working.", image: "" },
+      { label: "Community", line1: "The", line2: "Room", art: "a6", tex: "grid",
+        title: "The Room",
+        body: "Everyone in there is chasing the exact same outcome you are. That's the point.", image: "" },
     ],
-    bonus: { n: "Bonus", title: "The Vault", body: "Every script, template and prompt I use, ready to copy." },
+    pill: "Included",
   },
 
-  proof: {
-    eyebrow: "Proof",
-    headline: "Receipts, not promises.",
-    accentWord: "Receipts,",
-    warning: "Placeholder — swap in real screenshots and permissioned testimonials before launch",
-    // NEEDS REAL PROOF — every entry below must be replaced with something you can stand behind.
-    items: [
-      { quote: "EDIT: real testimonial", name: "EDIT: name", handle: "@handle", avatar: "" },
-      { quote: "EDIT: real testimonial", name: "EDIT: name", handle: "@handle", avatar: "" },
-      { quote: "EDIT: real testimonial", name: "EDIT: name", handle: "@handle", avatar: "" },
-    ],
-  },
-
-  steps: {
-    eyebrow: "Getting in",
-    headline: "Three steps. Two minutes.",
-    accentWord: "Three",
-    items: [
-      { n: "01", title: "Watch the video", body: "Twelve minutes. It explains the model properly — what it is, who it works on, and what you'd actually be doing." },
-      { n: "02", title: "Pay through Whop", body: "One payment on Whop's checkout. Nothing to install, no key to enter, no waiting on an email." },
-      { n: "03", title: "Log in with Whop", body: "Come back here and hit log in. Your purchase is read automatically and the course unlocks." },
-    ],
-  },
-
-  pricing: {
+  offer: {
     eyebrow: "Get access",
-    headline: "One payment. Yours for good.",
-    accentWord: "good.",
-    price: 497, // EDIT
-    compareAt: 997, // EDIT — set to 0 to hide the anchor and the discount chip
+    headline: "One payment. Everything above. Unlimited access.",
+    accentWord: "Unlimited",
+    price: 750,
     currency: "USD",
-    hidePrice: false,
-    note: "One-time. Lifetime access, every future update included.",
+    note: "one time · unlimited access",
     includes: [
-      "All six modules",
-      "The Vault — every template and script",
-      "The private community",
-      "Everything added later, free",
+      { lead: "The full course.", rest: "How to find the right people to work with, and how to build the digital products their brand is missing." },
+      { lead: "1:1 mentorship with me,", rest: "hosted in Discord. Direct access — you ask, I answer." },
+      { lead: "The room.", rest: "Everyone in there is chasing the exact same outcome you are." },
+      { lead: "Every update, free.", rest: "New lessons land in your account automatically." },
     ],
-    cta: { label: "Get Access" },
+    cta: "Get Access — $750",
     secure: "Secure checkout via Whop",
-    guarantee: "", // EDIT: your refund policy, or leave empty to hide
   },
 
   faq: {
@@ -257,37 +185,37 @@ export const site = {
     headline: "Before you ask.",
     accentWord: "ask.",
     items: [
-      { q: "What is this, actually?", a: "Watch the video — that's the honest answer. It's not me being cagey for effect: the moment I write it out in public it stops being worth anything. Twelve minutes and you'll know exactly what it is and whether you want it." },
-      { q: "Do I need an audience of my own?", a: "No. If you had one you'd probably be doing something else with it already." },
+      { q: "What is this, actually?", a: "Watch the video — that's the honest answer. It's not me being cagey for effect: the moment I write the whole thing out in public it stops being worth anything. Twelve minutes and you'll know exactly what it is and whether you want it." },
       { q: "Do I need to know how to code?", a: "No. Everything is built by directing AI rather than typing code. If you can read English and follow a checklist, you can do this." },
-      { q: "How do I get in after I pay?", a: "You pay on Whop, then come back and log in with the same Whop account. Your purchase is read automatically — no key to enter, nothing to wait for." },
-      { q: "How much time does this take?", a: "EDIT: answer honestly. Be specific about hours per week and don't promise a timeline you can't stand behind." },
-      { q: "Do you offer refunds?", a: "EDIT: your actual policy in plain words. Delete this question entirely if you don't offer one." },
+      { q: "Do I need an audience of my own?", a: "No. If you had one you'd probably be doing something else with it already." },
+      { q: "What does the mentorship actually look like?", a: "A private Discord. You get direct access to me — bring a deal you're working on, a build that's stuck, or a message you're about to send. Everyone else in there is working toward the same outcome, so you're not figuring it out alone." },
+      { q: "How do I get in after I pay?", a: "You pay on Whop, then come back and log in with the same Whop account. Access is read automatically — no key to enter, nothing to wait for." },
+      { q: "Do you offer refunds?", a: "EDIT: your actual policy, in plain words. Delete this question entirely if you don't offer one." },
     ],
   },
 
   final: {
-    headline: "The gap is still open. It won't be forever.",
-    accentWord: "open.",
-    sub: "Watch the video. Decide after.",
-    cta: { label: "Get Access", href: "#pricing" },
+    headline: "Watch the video. Decide after.",
+    accentWord: "after.",
+    sub: "Twelve minutes is all it takes to know if this is for you.",
+    cta: { label: "Get Access — $750", href: "#offer" },
   },
 
   footer: {
-    blurb: "A course by Daive. The whole system, in one place.",
+    blurb: "A course and mentorship by Daive. The whole system, in one place.",
     socials: [
       { label: "YouTube", href: "" },
       { label: "Instagram", href: "" },
       { label: "TikTok", href: "" },
       { label: "X", href: "" },
     ],
-    columnHeadings: { follow: "Follow", legal: "Legal" },
-    copyright: "All rights reserved.",
     legal: [
       { label: "Terms", href: "/terms" },
       { label: "Privacy", href: "/privacy" },
       { label: "Earnings disclaimer", href: "/earnings-disclaimer" },
     ],
+    headings: { follow: "Follow", legal: "Legal" },
+    copyright: "All rights reserved.",
     disclaimer: "Educational content only. Results are not typical and are not a guarantee of earnings. What you get out of this depends on the work you put in.",
   },
 
@@ -303,7 +231,6 @@ export const site = {
     startHere: "Start here",
     logOut: "Log out",
     community: "Community",
-    applicationOnly: "Access by application",
     login: {
       heading: "Welcome back.",
       sub: "Log in with the Whop account you bought with.",

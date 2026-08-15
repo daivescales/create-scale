@@ -17,8 +17,7 @@ const variants = {
   primary:
     "bg-red-ink text-white shadow-[0_6px_18px_-6px_rgba(217,31,34,.45)] hover:bg-red-hot hover:-translate-y-[1.5px] hover:shadow-[0_12px_28px_-8px_rgba(217,31,34,.55)]",
   quiet:
-    "bg-card text-ink border border-line shadow-sm hover:-translate-y-[1.5px] hover:border-[rgba(11,11,12,.2)]",
-  ink: "bg-ink text-white hover:bg-black hover:shadow-md",
+    "bg-card text-ink border border-line shadow-sm hover:-translate-y-[1.5px] hover:border-[rgba(11,11,12,.26)]",
 } as const;
 
 type Variant = keyof typeof variants;
@@ -51,8 +50,8 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "rounded-xl font-semibold tracking-[-0.01em] inline-flex items-center justify-center gap-2",
-    "transition-all duration-300 ease-brand active:scale-[0.985] overflow-hidden relative",
+    "rounded-xl font-semibold tracking-[-0.011em] inline-flex items-center justify-center gap-2",
+    "transition-all duration-[260ms] ease-brand active:scale-[0.985] relative overflow-hidden",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-ink",
     variants[variant],
     sizes[size],

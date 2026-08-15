@@ -12,7 +12,7 @@ export function Wordmark({
     <Link
       href={href}
       className={cn(
-        "font-display font-extrabold tracking-[-0.04em] text-[19px] max-[430px]:text-[17px]",
+        "font-display font-extrabold tracking-[-0.042em] text-[19px] text-ink max-[430px]:text-[17px]",
         className,
       )}
     >

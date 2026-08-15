@@ -13,7 +13,7 @@ type RevealProps = {
   className?: string;
 };
 
-export function Reveal({ children, delay = 0, y = 18, className }: RevealProps) {
+export function Reveal({ children, delay = 0, y = 16, className }: RevealProps) {
   const reduced = usePrefersReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
 

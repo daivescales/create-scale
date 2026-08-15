@@ -22,7 +22,7 @@ export function FAQ() {
             as="h2"
             text={site.faq.headline}
             accentWord={site.faq.accentWord}
-            className="font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-extrabold leading-[1.03] tracking-[-0.032em]"
+            className="font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-extrabold leading-[1.03] tracking-[-0.033em] text-ink"
           />
         }
       />
@@ -37,20 +37,15 @@ export function FAQ() {
                 aria-expanded={expanded}
                 aria-controls={panelId}
                 onClick={() => setOpen(expanded ? null : index)}
-                className="group flex w-full items-center gap-4 py-5 text-left transition-transform duration-300 ease-brand hover:translate-x-[6px]"
+                className="group flex w-full items-center gap-4 py-[19px] text-left transition-transform duration-300 ease-brand hover:translate-x-[6px]"
               >
-                <span
-                  className={cn(
-                    "flex-1 font-display text-[16px] font-bold tracking-[-0.022em]",
-                    expanded ? "text-red-ink" : "group-hover:text-red-ink",
-                  )}
-                >
+                <span className="flex-1 font-display text-[16.5px] font-bold tracking-[-0.024em] text-ink">
                   {item.q}
                 </span>
                 <span
                   className={cn(
                     "flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-[7px] transition-colors duration-300",
-                    expanded ? "bg-red-ink text-white" : "bg-raised text-ink-3",
+                    expanded ? "bg-red-ink text-white" : "bg-raised text-ink",
                   )}
                 >
                   <ChevronDown
@@ -62,7 +57,7 @@ export function FAQ() {
                   />
                 </span>
               </button>
-              {/* Permitted height animation inside AnimatePresence */}
+              {/* Whitelisted height animation inside AnimatePresence */}
               <AnimatePresence initial={false}>
                 {expanded ? (
                   <motion.div
@@ -70,10 +65,10 @@ export function FAQ() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.4, ease: EASE }}
+                    transition={{ duration: 0.38, ease: EASE }}
                     className="overflow-hidden"
                   >
-                    <p className="max-w-[620px] pb-5 text-[14.5px] leading-[1.68] text-ink-2">
+                    <p className="max-w-[620px] pb-[19px] text-[15px] leading-[1.62] text-ink">
                       {item.a}
                     </p>
                   </motion.div>

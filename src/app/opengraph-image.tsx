@@ -71,12 +71,12 @@ export default async function OpengraphImage() {
           style={{
             marginTop: 18,
             fontSize: 28,
-            color: "#56565F",
+            color: "#0B0B0C",
             maxWidth: 820,
             fontFamily: "ui-sans-serif, system-ui, sans-serif",
           }}
         >
-          {site.brand.tagline}
+          {site.hero.headline}
         </div>
       </div>
     ),

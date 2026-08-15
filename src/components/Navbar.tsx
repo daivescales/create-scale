@@ -14,7 +14,7 @@ export function Navbar() {
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (value) => {
-    setScrolled(value > 30);
+    setScrolled(value > 28);
   });
 
   return (
@@ -22,18 +22,18 @@ export function Navbar() {
       <ScrollProgress />
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 h-[66px] transition-all duration-300",
+          "fixed inset-x-0 top-0 z-50 h-16 transition-all duration-[280ms]",
           scrolled
-            ? "border-b border-line bg-paper/[0.82] backdrop-blur-[14px] backdrop-saturate-150"
+            ? "border-b border-line bg-paper/[0.86] backdrop-blur-[14px] backdrop-saturate-150"
             : "border-b border-transparent bg-transparent",
         )}
       >
-        <nav className="mx-auto flex h-full max-w-[1080px] items-center justify-between px-[22px] md:px-8 max-[430px]:gap-2">
-          <Wordmark />
+        <nav className="mx-auto flex h-full max-w-[1120px] items-center justify-between px-[22px] md:px-8 max-[430px]:gap-2">
+          <Wordmark className="tracking-[-0.042em] text-ink" />
           <div className="flex items-center gap-3 max-[430px]:gap-2">
             <Link
               href={site.nav.login.href ?? "/login"}
-              className="whitespace-nowrap rounded-[9px] px-3 py-[9px] text-[14px] text-ink-2 hover:bg-ink/[0.045] hover:text-ink max-[430px]:px-1.5"
+              className="whitespace-nowrap rounded-[9px] px-3 py-[9px] text-[14px] font-semibold text-ink hover:bg-ink/5 max-[430px]:px-1.5 max-[430px]:text-[13.5px]"
             >
               {site.nav.login.label}
             </Link>

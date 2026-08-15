@@ -176,11 +176,11 @@ function SidebarBody({
       <div className="border-t border-line px-4 py-4">
         <div className="mb-3 h-[3px] overflow-hidden rounded-full bg-raised">
           <div
-            className="h-full bg-red-ink transition-[transform] duration-300"
-            style={{ width: `${percent}%` }}
+            className="h-full origin-left bg-red-ink transition-transform duration-300"
+            style={{ transform: `scaleX(${percent / 100})` }}
           />
         </div>
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-3">
+        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
           {percent}% complete
         </p>
         <div className="mt-3 flex items-center gap-2">
@@ -199,7 +199,7 @@ function SidebarBody({
         <div className="mt-3 flex items-center gap-3">
           <Link
             href="/api/auth/logout"
-            className="inline-flex items-center gap-1.5 text-[13px] text-ink-2 hover:text-ink"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink"
           >
             <LogOut size={13} />
             {site.ui.logOut}
@@ -209,7 +209,7 @@ function SidebarBody({
               href={discordUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[13px] text-ink-2 hover:text-ink"
+              className="text-[13px] font-medium text-ink"
             >
               {site.ui.community}
             </a>
@@ -244,7 +244,7 @@ function ModuleGroup({
         className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left hover:bg-ink/[0.045]"
       >
         <span className="text-[13.5px] font-semibold">{mod.title}</span>
-        <span className="font-mono text-[10.5px] text-ink-3">
+        <span className="font-mono text-[10.5px] font-medium text-ink">
           {done}/{mod.lessons.length}
         </span>
       </button>
@@ -263,7 +263,7 @@ function ModuleGroup({
                     "flex items-center gap-2 rounded-md py-1.5 pr-2 pl-2 text-[13px]",
                     current
                       ? "border-l-2 border-red bg-red-wash text-ink"
-                      : "text-ink-2 hover:bg-ink/[0.045] hover:text-ink",
+                      : "text-ink hover:bg-ink/[0.045]",
                   )}
                 >
                   {completed ? (

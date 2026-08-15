@@ -8,9 +8,8 @@ import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 type SplitTextProps = {
   text: string;
   accentWord?: string;
-  as?: "h1" | "h2" | "p";
+  as?: "h1" | "h2";
   className?: string;
-  delay?: number;
 };
 
 function strip(word: string) {
@@ -20,9 +19,8 @@ function strip(word: string) {
 export function SplitText({
   text,
   accentWord,
-  as: Tag = "p",
+  as: Tag = "h2",
   className,
-  delay = 0,
 }: SplitTextProps) {
   const reduced = usePrefersReducedMotion();
   const words = text.split(" ");
@@ -52,8 +50,8 @@ export function SplitText({
               whileInView={{ y: "0%", opacity: 1 }}
               viewport={VIEWPORT}
               transition={{
-                duration: 0.8,
-                delay: delay + index * 0.042,
+                duration: 0.75,
+                delay: index * 0.04,
                 ease: EASE,
               }}
             >

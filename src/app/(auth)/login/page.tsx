@@ -30,17 +30,17 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         innerClassName="bg-card"
       >
         <div className="p-7 md:p-8">
-          <h1 className="font-display text-[28px] font-extrabold tracking-[-0.032em]">
+          <h1 className="font-display text-[28px] font-extrabold tracking-[-0.033em] text-ink">
             {site.ui.login.heading}
           </h1>
-          <p className="mt-2 text-[14.5px] leading-[1.68] text-ink-2">
+          <p className="mt-2 text-[14.5px] leading-[1.68] text-ink">
             {site.ui.login.sub}
           </p>
 
           {error === "no_access" ? (
             <div className="mt-5 rounded-[10px] border border-red/40 bg-red-wash px-4 py-3 text-[13.5px] text-ink">
               <p className="font-semibold">{site.ui.login.noAccessTitle}</p>
-              <p className="mt-1 text-ink-2">{site.ui.login.noAccessBody}</p>
+              <p className="mt-1 text-ink">{site.ui.login.noAccessBody}</p>
               {checkout ? (
                 <a
                   href={checkout}
@@ -66,7 +66,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </div>
         </div>
       </GlowBorder>
-      <p className="mt-6 text-center text-[13.5px] text-ink-3">
+      <p className="mt-6 text-center text-[13.5px] text-ink">
         {site.ui.login.noAccessYet}{" "}
         {checkout ? (
           <a href={checkout} className="text-ink underline-offset-2 hover:underline">
