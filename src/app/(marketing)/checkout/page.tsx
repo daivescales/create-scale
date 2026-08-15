@@ -62,7 +62,9 @@ export default function CheckoutPage() {
                   <p className="text-[13.5px] font-semibold text-ink">
                     {site.checkout.refundNotice}
                   </p>
-                  <p className="mt-1 text-[12.5px] text-ink">{site.offer.refundDetail}</p>
+                  <p className="mt-1 text-[12.5px] text-ink">
+                    {site.offer.refundDetail} {site.offer.statutory}
+                  </p>
                 </div>
               </div>
               <p className="mt-4 text-[12px] text-ink">

@@ -56,6 +56,7 @@ export type Site = {
     secure: string;
     refund: string;
     refundDetail: string;
+    statutory: string;
   };
   faq: {
     eyebrow: string;
@@ -200,6 +201,8 @@ export const site = {
     secure: "Secure checkout via Whop",
     refund: "All sales are final. No refunds.",
     refundDetail: "You get the entire course and the Discord the moment you pay, so there's nothing to return. Watch the video twice if you're unsure.",
+    statutory:
+      "The one exception is the statutory 14-day right of withdrawal for buyers in the EU, EEA and UK, which I honour because the law requires it.",
   },
 
   faq: {

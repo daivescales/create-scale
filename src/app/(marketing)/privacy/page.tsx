@@ -40,7 +40,7 @@ export default function PrivacyPage() {
         <li>Whop — payments and identity</li>
         <li>Discord — the paid community</li>
         <li>Vercel — hosting</li>
-        <li>EDIT: Supabase if you did Prompt 11</li>
+        <li>Supabase — lesson progress</li>
         <li>EDIT: your analytics provider if any</li>
       </ul>
 

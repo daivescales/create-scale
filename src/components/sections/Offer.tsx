@@ -64,7 +64,7 @@ export function Offer() {
               {site.offer.refund}
             </p>
             <p className="mx-auto mt-1.5 max-w-[380px] text-center text-[12.5px] text-ink">
-              {site.offer.refundDetail}
+              {site.offer.refundDetail} {site.offer.statutory}
             </p>
             <p className="mt-4 flex items-center justify-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
               <Lock size={11} />

@@ -38,14 +38,6 @@ export function Navbar({ checkoutMode = false }: { checkoutMode?: boolean }) {
               {site.ui.backHome}
             </Link>
           ) : (
-          {checkoutMode ? (
-            <Link
-              href="/"
-              className="whitespace-nowrap rounded-[9px] px-3 py-[9px] text-[14px] font-semibold text-ink hover:bg-ink/5 max-[430px]:px-1.5 max-[430px]:text-[13.5px]"
-            >
-              {site.ui.backHome}
-            </Link>
-          ) : (
             <div className="flex items-center gap-3 max-[430px]:gap-2">
               {site.nav.links.map((item) => (
                 <Link
