@@ -120,7 +120,7 @@ export const site = {
     secondaryCta: { label: "What's inside", href: "#inside" },
     videoBadge: "Watch this before anything else",
     micro: ["Unlimited access", "1:1 mentorship included", "Log in with Whop"],
-    video: { src: "/vsl.mp4", poster: "/vsl-poster.jpg", embedUrl: "", duration: "12:41" }, // EDIT: your VSL
+    video: { src: "/vsl.mp4", poster: "/vsl-poster.jpg", embedUrl: "", duration: "9:09" },
   },
 
   story: {
@@ -185,7 +185,7 @@ export const site = {
     headline: "Before you ask.",
     accentWord: "ask.",
     items: [
-      { q: "What is this, actually?", a: "Watch the video — that's the honest answer. It's not me being cagey for effect: the moment I write the whole thing out in public it stops being worth anything. Twelve minutes and you'll know exactly what it is and whether you want it." },
+      { q: "What is this, actually?", a: "Watch the video — that's the honest answer. It's not me being cagey for effect: the moment I write the whole thing out in public it stops being worth anything. Nine minutes and you'll know exactly what it is and whether you want it." },
       { q: "Do I need to know how to code?", a: "No. Everything is built by directing AI rather than typing code. If you can read English and follow a checklist, you can do this." },
       { q: "Do I need an audience of my own?", a: "No. If you had one you'd probably be doing something else with it already." },
       { q: "What does the mentorship actually look like?", a: "A private Discord. You get direct access to me — bring a deal you're working on, a build that's stuck, or a message you're about to send. Everyone else in there is working toward the same outcome, so you're not figuring it out alone." },
@@ -197,7 +197,7 @@ export const site = {
   final: {
     headline: "Watch the video. Decide after.",
     accentWord: "after.",
-    sub: "Twelve minutes is all it takes to know if this is for you.",
+    sub: "Nine minutes is all it takes to know if this is for you.",
     cta: { label: "Get Access — $750", href: "#offer" },
   },
 
