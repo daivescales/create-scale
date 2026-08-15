@@ -16,7 +16,7 @@ export type InsideCard = {
 
 export type Site = {
   brand: { name: string; author: string; domain: string };
-  nav: { login: Cta; cta: Cta };
+  nav: { links: readonly Cta[]; login: Cta; cta: Cta };
   hero: {
     eyebrow: string;
     headline: string;
@@ -28,12 +28,13 @@ export type Site = {
     micro: readonly string[];
     video: { src: string; poster: string; embedUrl: string; duration: string };
   };
-  story: {
+  whoAmI: {
     eyebrow: string;
     headline: string;
     accentWord: string;
     photo: string;
     paragraphs: readonly string[];
+    cta: Cta;
   };
   inside: {
     eyebrow: string;
@@ -53,6 +54,8 @@ export type Site = {
     includes: readonly { lead: string; rest: string }[];
     cta: string;
     secure: string;
+    refund: string;
+    refundDetail: string;
   };
   faq: {
     eyebrow: string;
@@ -65,6 +68,17 @@ export type Site = {
     accentWord: string;
     sub: string;
     cta: Cta;
+  };
+  checkout: {
+    title: string;
+    sub: string;
+    lineItems: readonly { name: string; detail: string }[];
+    total: string;
+    refundNotice: string;
+    afterTitle: string;
+    after: readonly string[];
+    secure: string;
+    terms: string;
   };
   footer: {
     blurb: string;
@@ -86,6 +100,9 @@ export type Site = {
     startHere: string;
     logOut: string;
     community: string;
+    whoAmI: string;
+    backHome: string;
+    lastUpdated: string;
     login: {
       heading: string;
       sub: string;
@@ -107,32 +124,35 @@ export const site = {
   },
 
   nav: {
+    links: [{ label: "Who am I", href: "/who-am-i" }],
     login: { label: "Log in", href: "/login" },
-    cta: { label: "Get Access", href: "#offer" },
+    cta: { label: "Get Access", href: "/checkout" },
   },
 
   hero: {
     eyebrow: "Create&Scale · by Daive",
-    headline: "You're watching the wrong side of the screen.",
-    accentWord: "wrong",
-    sub: "I was a lazy Fortnite kid until YouTube showed me what people were really making online. What I do now isn't on this page — it's in the video.",
-    primaryCta: { label: "Get Access — $750", href: "#offer" },
+    headline: "Everything I know. Plus direct access to me.",
+    accentWord: "direct",
+    sub: "A full course and 1:1 mentorship inside a private Discord. One payment, unlimited access, yours for good. Watch the video, then decide.",
+    primaryCta: { label: "Get Access — $750", href: "/checkout" },
     secondaryCta: { label: "What's inside", href: "#inside" },
     videoBadge: "Watch this before anything else",
-    micro: ["Unlimited access", "1:1 mentorship included", "Log in with Whop"],
+    micro: ["Unlimited access", "1:1 mentorship included", "All sales final"],
     video: { src: "/vsl.mp4", poster: "/vsl-poster.jpg", embedUrl: "", duration: "9:09" },
   },
 
-  story: {
-    eyebrow: "Who's teaching you",
+  whoAmI: {
+    eyebrow: "Who am I",
     headline: "I was a lazy Fortnite kid.",
     accentWord: "lazy",
     photo: "/daive.jpg", // EDIT: a real photo of you
     paragraphs: [
       "For a long time my whole day was a game. I wasn't building anything and I was fine with that.",
       "Then I tried YouTube — not to be famous, just to see what happened. It opened my eyes to how much money was actually moving through online business, and how little of it reaches the people watching.",
-      "So I stopped watching. Create&Scale is everything I worked out after that, handed to you directly.",
+      "So I stopped watching. I spent the next stretch of my life working out how to get on the other side of it, and I got there.",
+      "Create&Scale is that, handed to you directly — the whole system plus me in a Discord, so you're not guessing at the parts I already got wrong for you.",
     ],
+    cta: { label: "Get Access — $750", href: "/checkout" },
   },
 
   inside: {
@@ -178,6 +198,8 @@ export const site = {
     ],
     cta: "Get Access — $750",
     secure: "Secure checkout via Whop",
+    refund: "All sales are final. No refunds.",
+    refundDetail: "You get the entire course and the Discord the moment you pay, so there's nothing to return. Watch the video twice if you're unsure.",
   },
 
   faq: {
@@ -190,7 +212,7 @@ export const site = {
       { q: "Do I need an audience of my own?", a: "No. If you had one you'd probably be doing something else with it already." },
       { q: "What does the mentorship actually look like?", a: "A private Discord. You get direct access to me — bring a deal you're working on, a build that's stuck, or a message you're about to send. Everyone else in there is working toward the same outcome, so you're not figuring it out alone." },
       { q: "How do I get in after I pay?", a: "You pay on Whop, then come back and log in with the same Whop account. Access is read automatically — no key to enter, nothing to wait for." },
-      { q: "Do you offer refunds?", a: "EDIT: your actual policy, in plain words. Delete this question entirely if you don't offer one." },
+      { q: "Do you offer refunds?", a: "No. All sales are final. You get the whole course and the Discord the second the payment clears, so there is nothing to give back. Watch the video again if you're on the fence — I would rather you skip it than buy it unsure. The one exception is the statutory 14-day right of withdrawal for buyers in the EU, EEA and UK, which I honour because the law requires it." },
     ],
   },
 
@@ -198,7 +220,7 @@ export const site = {
     headline: "Watch the video. Decide after.",
     accentWord: "after.",
     sub: "Nine minutes is all it takes to know if this is for you.",
-    cta: { label: "Get Access — $750", href: "#offer" },
+    cta: { label: "Get Access — $750", href: "/checkout" },
   },
 
   footer: {
@@ -219,6 +241,25 @@ export const site = {
     disclaimer: "Educational content only. Results are not typical and are not a guarantee of earnings. What you get out of this depends on the work you put in.",
   },
 
+  checkout: {
+    title: "Create&Scale — Full Access",
+    sub: "One payment. Everything, forever.",
+    lineItems: [
+      { name: "Course access", detail: "All modules, unlimited, including everything added later." },
+      { name: "Paid Discord access", detail: "1:1 mentorship with me, plus the room of people working toward the same outcome." },
+    ],
+    total: "Total due today",
+    refundNotice: "All sales are final. No refunds.",
+    afterTitle: "What happens next",
+    after: [
+      "You pay through Whop's secure checkout.",
+      "You come back and log in with the same Whop account.",
+      "The course unlocks and your Discord invite is waiting inside.",
+    ],
+    secure: "Secure checkout via Whop",
+    terms: "By purchasing you agree to the Terms of Service, including the no-refund policy.",
+  },
+
   ui: {
     soundOn: "Sound on",
     photoPlaceholder: "Your photo here",
@@ -231,6 +272,9 @@ export const site = {
     startHere: "Start here",
     logOut: "Log out",
     community: "Community",
+    whoAmI: "Who am I",
+    backHome: "Back to the site",
+    lastUpdated: "Last updated",
     login: {
       heading: "Welcome back.",
       sub: "Log in with the Whop account you bought with.",
