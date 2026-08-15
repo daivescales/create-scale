@@ -9,7 +9,7 @@ import { useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 
-export function Navbar() {
+export function Navbar({ checkoutMode = false }: { checkoutMode?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
 
@@ -30,26 +30,43 @@ export function Navbar() {
       >
         <nav className="mx-auto flex h-full max-w-[1120px] items-center justify-between px-[22px] md:px-8 max-[430px]:gap-2">
           <Wordmark className="tracking-[-0.042em] text-ink" />
-          <div className="flex items-center gap-3 max-[430px]:gap-2">
-            {site.nav.links.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href ?? "/"}
-                className="hidden whitespace-nowrap rounded-[9px] px-3 py-[9px] text-[14px] font-semibold text-ink hover:bg-ink/5 min-[431px]:inline-flex"
-              >
-                {item.label}
-              </Link>
-            ))}
+          {checkoutMode ? (
             <Link
-              href={site.nav.login.href ?? "/login"}
+              href="/"
               className="whitespace-nowrap rounded-[9px] px-3 py-[9px] text-[14px] font-semibold text-ink hover:bg-ink/5 max-[430px]:px-1.5 max-[430px]:text-[13.5px]"
             >
-              {site.nav.login.label}
+              {site.ui.backHome}
             </Link>
-            <Button variant="primary" size="sm" href={site.nav.cta.href}>
-              {site.nav.cta.label}
-            </Button>
-          </div>
+          ) : (
+          {checkoutMode ? (
+            <Link
+              href="/"
+              className="whitespace-nowrap rounded-[9px] px-3 py-[9px] text-[14px] font-semibold text-ink hover:bg-ink/5 max-[430px]:px-1.5 max-[430px]:text-[13.5px]"
+            >
+              {site.ui.backHome}
+            </Link>
+          ) : (
+            <div className="flex items-center gap-3 max-[430px]:gap-2">
+              {site.nav.links.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href ?? "/"}
+                  className="hidden whitespace-nowrap rounded-[9px] px-3 py-[9px] text-[14px] font-semibold text-ink hover:bg-ink/5 min-[431px]:inline-flex"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href={site.nav.login.href ?? "/login"}
+                className="whitespace-nowrap rounded-[9px] px-3 py-[9px] text-[14px] font-semibold text-ink hover:bg-ink/5 max-[430px]:px-1.5 max-[430px]:text-[13.5px]"
+              >
+                {site.nav.login.label}
+              </Link>
+              <Button variant="primary" size="sm" href={site.nav.cta.href}>
+                {site.nav.cta.label}
+              </Button>
+            </div>
+          )}
         </nav>
       </header>
     </>

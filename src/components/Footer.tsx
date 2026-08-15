@@ -20,8 +20,7 @@ export function Footer() {
           <p className="font-mono text-[9.5px] uppercase tracking-[0.17em] text-white/55">
             {site.footer.headings.follow}
           </p>
-          {socials.length > 0 || true ? (
-            <ul className="mt-4 space-y-0.5">
+          <ul className="mt-4 space-y-0.5">
               <li>
                 <Link
                   href="/who-am-i"
@@ -44,7 +43,6 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          ) : null}
         </div>
         <div>
           <p className="font-mono text-[9.5px] uppercase tracking-[0.17em] text-white/55">
