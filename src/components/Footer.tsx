@@ -20,8 +20,16 @@ export function Footer() {
           <p className="font-mono text-[9.5px] uppercase tracking-[0.17em] text-white/55">
             {site.footer.headings.follow}
           </p>
-          {socials.length > 0 ? (
+          {socials.length > 0 || true ? (
             <ul className="mt-4 space-y-0.5">
+              <li>
+                <Link
+                  href="/who-am-i"
+                  className="flex items-center gap-2 py-[5px] text-[14px] text-white hover:text-[#FF6B6D]"
+                >
+                  {site.ui.whoAmI}
+                </Link>
+              </li>
               {socials.map((item) => (
                 <li key={item.label}>
                   <a
