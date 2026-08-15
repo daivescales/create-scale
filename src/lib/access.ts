@@ -1,51 +1,29 @@
-import { createClient } from "@/lib/supabase/server";
-import type { Profile } from "@/lib/supabase/types";
+import "server-only";
+import { readSession, type Session } from "@/lib/session";
+import { userHasAccess } from "@/lib/whop";
 import { redirect } from "next/navigation";
 
-export async function getSessionUser() {
-  try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    return user;
-  } catch {
-    return null;
-  }
-}
+const cache = new Map<string, { ok: boolean; at: number }>();
+const TTL = 60_000;
 
-export async function getProfile(): Promise<Profile | null> {
-  const user = await getSessionUser();
-  if (!user) return null;
-  try {
-    const supabase = await createClient();
-    const { data } = await supabase
-      .from("profiles")
-      .select("*")
-      .eq("id", user.id)
-      .maybeSingle();
-    return (data as Profile | null) ?? null;
-  } catch {
-    return null;
+export async function requireAccess(): Promise<Session> {
+  const session = await readSession();
+  if (!session) {
+    redirect("/login");
   }
-}
 
-export async function requireAccess() {
-  const user = await getSessionUser();
-  if (!user) {
-    redirect("/join?next=/dashboard");
+  const cached = cache.get(session.sub);
+  if (cached && Date.now() - cached.at < TTL) {
+    if (!cached.ok) {
+      redirect("/login?error=no_access");
+    }
+    return session;
   }
-  const profile = await getProfile();
-  if (!profile?.has_access) {
-    redirect("/checkout");
-  }
-  return { user, profile };
-}
 
-export async function requireAdmin() {
-  const { user, profile } = await requireAccess();
-  if (!profile.is_admin) {
-    redirect("/dashboard");
+  const ok = await userHasAccess(session.sub);
+  cache.set(session.sub, { ok, at: Date.now() });
+  if (!ok) {
+    redirect("/login?error=no_access");
   }
-  return { user, profile };
+  return session;
 }

@@ -1,136 +1,133 @@
 "use client";
 
-import { GlowBorder, usePrefersReducedMotion } from "@/components/motion";
+import { GlowBorder } from "@/components/motion";
+import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
+import { cn } from "@/lib/utils";
+import { Volume2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { Play, Volume2 } from "lucide-react";
 import { useRef, useState } from "react";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-function CornerBrackets() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-3 z-10">
-      <span className="absolute top-0 left-0 h-7 w-7 border-t border-l border-red-hot opacity-60" />
-      <span className="absolute top-0 right-0 h-7 w-7 border-t border-r border-red-hot opacity-60" />
-      <span className="absolute bottom-0 left-0 h-7 w-7 border-b border-l border-red-hot opacity-60" />
-      <span className="absolute bottom-0 right-0 h-7 w-7 border-b border-r border-red-hot opacity-60" />
-    </div>
-  );
-}
-
-function Ripple({ reduced }: { reduced: boolean }) {
-  if (reduced) return null;
-  return (
-    <>
-      <motion.span
-        aria-hidden
-        className="absolute inset-0 rounded-full border border-red"
-        initial={{ scale: 1, opacity: 0.6 }}
-        animate={{ scale: 1.8, opacity: 0 }}
-        transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-      />
-      <motion.span
-        aria-hidden
-        className="absolute inset-0 rounded-full border border-red"
-        initial={{ scale: 1, opacity: 0.6 }}
-        animate={{ scale: 1.8, opacity: 0 }}
-        transition={{ duration: 2, repeat: Infinity, ease: "linear", delay: 1 }}
-      />
-    </>
-  );
-}
+import { usePrefersReducedMotion } from "@/components/motion/usePrefersReducedMotion";
 
 export function VSL() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [hasStarted, setHasStarted] = useState(false);
+  const [started, setStarted] = useState(false);
   const reduced = usePrefersReducedMotion();
-  const embedUrl = site.hero.video.embedUrl;
+  const embed = site.hero.video.embedUrl;
 
-  const startPlayback = () => {
-    setHasStarted(true);
+  const play = () => {
+    setStarted(true);
     const video = videoRef.current;
     if (!video) return;
-    video.muted = false;
-    video.controls = true;
-    void video.play();
+    void video.play().catch(() => {
+      /* missing local file in dev is fine; overlay still dismisses */
+    });
   };
 
   return (
-    <div className="relative">
-      <div className="absolute -top-4 left-1/2 z-20 -translate-x-1/2">
-        <div
-          className="flex items-center gap-2 rounded-full border border-red bg-black px-5 py-2 [animation:float-slow_4s_ease-in-out_infinite]"
-        >
-          <span
-            aria-hidden
-            className="h-1.5 w-1.5 rounded-full bg-red [animation:pulse-dot_2s_ease-in-out_infinite]"
-          />
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em]">
-            {site.hero.videoBadge}
-          </span>
-        </div>
+    <div className="relative mx-auto mt-[52px] max-w-[880px]">
+      <div
+        className={cn(
+          "absolute -top-[15px] left-1/2 z-20 flex items-center gap-2 whitespace-nowrap rounded-full bg-red-ink px-4 py-[7px] shadow-[0_10px_26px_-10px_rgba(217,31,34,.75)]",
+          reduced
+            ? "-translate-x-1/2"
+            : "[animation:badge-float_3.2s_ease-in-out_infinite]",
+        )}
+      >
+        <span
+          aria-hidden
+          className="h-1.5 w-1.5 rounded-full bg-white [animation:pulse-dot_2s_ease-in-out_infinite]"
+        />
+        <span className="font-mono text-[9.5px] uppercase tracking-[0.19em] text-white">
+          {site.hero.videoBadge}
+        </span>
       </div>
 
-      <GlowBorder radius="1.5rem" speed={6} thickness={2} glow>
-        <div className="relative aspect-video w-full bg-black">
-          {embedUrl ? (
+      <GlowBorder radius="22px" inner="20px" speed={6.5} thickness={2} glow>
+        <div className="relative aspect-video w-full bg-ink bg-[radial-gradient(ellipse_at_50%_42%,rgba(232,39,42,.2),transparent_62%)]">
+          {embed ? (
             <iframe
-              src={embedUrl}
+              src={embed}
               allow="autoplay; fullscreen; picture-in-picture"
               allowFullScreen
+              title="Create&Scale"
               className="absolute inset-0 h-full w-full"
-              title="Daive VSL"
             />
           ) : (
-            <video
-              ref={videoRef}
-              src={site.hero.video.src}
-              poster={site.hero.video.poster}
-              playsInline
-              preload="metadata"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+            <>
+              {site.hero.video.poster ? (
+                // Poster must not use next/image above the fold.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={site.hero.video.poster}
+                  alt=""
+                  fetchPriority="high"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              ) : null}
+              <video
+                ref={videoRef}
+                src={site.hero.video.src}
+                poster={site.hero.video.poster}
+                playsInline
+                preload="metadata"
+                controls={started}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <AnimatePresence>
+                {!started ? (
+                  <motion.button
+                    type="button"
+                    aria-label="Play the video"
+                    onClick={play}
+                    initial={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.35 }}
+                    className="absolute inset-0 z-10 flex items-center justify-center"
+                  >
+                    <span
+                      aria-hidden
+                      className="absolute h-[82px] w-[82px] rounded-full border border-white/30 [animation:ripple_2.4s_ease-out_infinite]"
+                    />
+                    <span
+                      aria-hidden
+                      className="absolute h-[82px] w-[82px] rounded-full border border-white/30 [animation:ripple_2.4s_ease-out_1.3s_infinite]"
+                    />
+                    <span className="relative flex h-[82px] w-[82px] items-center justify-center rounded-full bg-red shadow-[0_0_44px_-6px_rgba(232,39,42,.85)] transition-transform duration-300 hover:scale-[1.07]">
+                      <span className="ml-1 h-0 w-0 border-y-[11px] border-l-[18px] border-y-transparent border-l-white" />
+                    </span>
+                    <span className="absolute inset-x-0 bottom-0 flex items-center justify-between px-[18px] py-[14px]">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-white/[0.62]">
+                        <Volume2 size={12} />
+                        {site.ui.soundOn}
+                      </span>
+                      <span className="font-mono text-[10.5px] text-white/[0.62]">
+                        {site.hero.video.duration}
+                      </span>
+                    </span>
+                  </motion.button>
+                ) : null}
+              </AnimatePresence>
+            </>
           )}
-
-          <CornerBrackets />
-
-          {!hasStarted && !reduced ? (
-            <motion.div
-              aria-hidden
-              className="pointer-events-none absolute inset-y-0 w-[30%] -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent mix-blend-overlay"
-              initial={{ x: "-120%" }}
-              animate={{ x: "320%" }}
-              transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
-            />
-          ) : null}
-
-          <AnimatePresence>
-            {!embedUrl && !hasStarted ? (
-              <motion.button
-                type="button"
-                aria-label="Play the video"
-                onClick={startPlayback}
-                initial={{ opacity: 1 }}
-                exit={{ opacity: 0, scale: 1.05 }}
-                transition={{ duration: 0.4, ease: EASE }}
-                className="absolute inset-0 z-20 flex items-center justify-center bg-black/40 backdrop-blur-[2px]"
-              >
-                <span className="relative flex h-24 w-24 items-center justify-center">
-                  <Ripple reduced={reduced} />
-                  <span className="relative flex h-24 w-24 items-center justify-center rounded-full bg-red shadow-[0_0_40px_-8px_rgba(232,39,42,0.8)] transition-transform duration-300 hover:scale-[1.08] hover:shadow-[0_0_28px_-4px_rgba(232,39,42,1)]">
-                    <Play className="ml-1 h-8 w-8 fill-white text-white" />
-                  </span>
-                </span>
-                <span className="absolute bottom-4 left-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
-                  <Volume2 className="h-3.5 w-3.5" />
-                  {site.hero.soundHint}
-                </span>
-              </motion.button>
-            ) : null}
-          </AnimatePresence>
         </div>
       </GlowBorder>
+
+      <div className="mt-[22px] flex justify-center">
+        <Button variant="primary" size="lg" href={site.hero.primaryCta.href}>
+          {site.hero.primaryCta.label}
+        </Button>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-3">
+        {site.hero.micro.map((item, index) => (
+          <span key={item} className="inline-flex items-center gap-3">
+            {index > 0 ? (
+              <span aria-hidden className="h-1 w-1 rotate-45 bg-red" />
+            ) : null}
+            {item}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

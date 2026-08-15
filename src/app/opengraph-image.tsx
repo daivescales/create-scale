@@ -4,10 +4,10 @@ import { site } from "@/content/site";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-async function loadAnton() {
+async function loadInterTight() {
   try {
     const response = await fetch(
-      "https://fonts.gstatic.com/s/anton/v25/1Ptgg87LROyAm3Kz-C8CSKlv.ttf",
+      "https://cdn.jsdelivr.net/fontsource/fonts/inter-tight@latest/latin-800-normal.ttf",
     );
     if (!response.ok) return null;
     return await response.arrayBuffer();
@@ -17,7 +17,7 @@ async function loadAnton() {
 }
 
 export default async function OpengraphImage() {
-  const anton = await loadAnton();
+  const font = await loadInterTight();
 
   return new ImageResponse(
     (
@@ -27,8 +27,8 @@ export default async function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#080808",
+          justifyContent: "center",
+          background: "#FAFAF9",
           padding: "72px",
           position: "relative",
         }}
@@ -41,7 +41,7 @@ export default async function OpengraphImage() {
             width: 520,
             height: 520,
             borderRadius: 999,
-            background: "rgba(232,39,42,0.28)",
+            background: "rgba(232,39,42,0.12)",
             filter: "blur(80px)",
           }}
         />
@@ -50,43 +50,40 @@ export default async function OpengraphImage() {
             position: "absolute",
             top: 0,
             left: 0,
-            width: 8,
+            width: 6,
             height: "100%",
-            background: "#E8272A",
+            background: "#D91F22",
           }}
         />
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              fontSize: 120,
-              color: "#FFFFFF",
-              letterSpacing: -4,
-              fontFamily: anton ? "Anton" : "Impact, sans-serif",
-            }}
-          >
-            DAIVE
-          </div>
-          <div style={{ marginTop: 16, fontSize: 28, color: "#8A8A93", maxWidth: 800 }}>
-            {site.brand.tagline}
-          </div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 88,
+            fontWeight: 800,
+            letterSpacing: -3,
+            color: "#0B0B0C",
+            fontFamily: font ? "Inter Tight" : "ui-sans-serif, system-ui, sans-serif",
+          }}
+        >
+          Create<span style={{ color: "#D91F22" }}>&</span>Scale
         </div>
         <div
           style={{
-            fontSize: 18,
-            color: "#8A8A93",
-            letterSpacing: 8,
-            textTransform: "uppercase",
-            fontFamily: "ui-monospace, monospace",
+            marginTop: 18,
+            fontSize: 28,
+            color: "#56565F",
+            maxWidth: 820,
+            fontFamily: "ui-sans-serif, system-ui, sans-serif",
           }}
         >
-          Creator Product Scaling
+          {site.brand.tagline}
         </div>
       </div>
     ),
     {
       ...size,
-      fonts: anton
-        ? [{ name: "Anton", data: anton, style: "normal", weight: 400 }]
+      fonts: font
+        ? [{ name: "Inter Tight", data: font, style: "normal", weight: 800 }]
         : undefined,
     },
   );

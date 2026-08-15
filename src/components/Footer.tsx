@@ -1,25 +1,30 @@
+import { Wordmark } from "@/components/Wordmark";
 import { site } from "@/content/site";
 import Link from "next/link";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const socials = site.footer.socials.filter((item) => item.href);
 
   return (
-    <footer className="relative overflow-hidden border-t border-hairline">
-      <div className="relative z-10 mx-auto grid max-w-[1200px] gap-10 px-5 py-16 md:grid-cols-3 md:px-8">
-        <p className="max-w-sm text-sm leading-relaxed text-muted">
-          {site.footer.blurb}
-        </p>
+    <footer className="border-t border-white/8 bg-ink text-white/50">
+      <div className="mx-auto grid max-w-[1080px] gap-10 px-[22px] py-14 md:grid-cols-[2fr_1fr_1fr] md:px-8">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-            Social
+          <Wordmark className="text-white text-[19px]" />
+          <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-white/55">
+            {site.footer.blurb}
+          </p>
+        </div>
+        <div>
+          <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/40">
+            {site.footer.columnHeadings.follow}
           </p>
           <ul className="mt-4 space-y-2">
-            {site.footer.socials.map((item) => (
+            {socials.map((item) => (
               <li key={item.label}>
                 <Link
-                  href={item.href === "EDIT" ? "#" : item.href}
-                  className="text-sm text-white/80 transition-colors hover:text-red"
+                  href={item.href}
+                  className="text-[13.5px] text-white/55 hover:text-[#FF5A5C]"
                 >
                   {item.label}
                 </Link>
@@ -28,15 +33,15 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-            Legal
+          <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/40">
+            {site.footer.columnHeadings.legal}
           </p>
           <ul className="mt-4 space-y-2">
             {site.footer.legal.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-sm text-white/80 transition-colors hover:text-red"
+                  className="text-[13.5px] text-white/55 hover:text-[#FF5A5C]"
                 >
                   {item.label}
                 </Link>
@@ -45,19 +50,13 @@ export function Footer() {
           </ul>
         </div>
       </div>
-
-      <div
-        aria-hidden
-        className="pointer-events-none select-none text-center font-display text-[clamp(4rem,18vw,16rem)] uppercase leading-[0.8] tracking-tight text-white/[0.04]"
-      >
-        DAIVE
-      </div>
-
-      <div className="relative z-10 mx-auto flex max-w-[1200px] flex-col gap-4 px-5 py-8 md:flex-row md:items-end md:justify-between md:px-8">
-        <p className="text-xs text-muted">
-          © {year} Daive. All rights reserved.
+      <div className="mx-auto flex max-w-[1080px] flex-col gap-3 border-t border-white/8 px-[22px] py-6 md:flex-row md:items-end md:justify-between md:px-8">
+        <p className="text-[12px] text-white/40">
+          © {year} {site.brand.name}. {site.footer.copyright}
         </p>
-        <p className="max-w-xl text-xs text-muted/70">{site.footer.disclaimer}</p>
+        <p className="max-w-[520px] text-[11.5px] text-white/[0.36]">
+          {site.footer.disclaimer}
+        </p>
       </div>
     </footer>
   );

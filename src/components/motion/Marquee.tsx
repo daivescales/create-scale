@@ -7,27 +7,24 @@ import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 type MarqueeProps = {
   children: ReactNode;
   speed?: number;
-  reverse?: boolean;
   pauseOnHover?: boolean;
   className?: string;
 };
 
 export function Marquee({
   children,
-  speed = 40,
-  reverse = false,
+  speed = 34,
   pauseOnHover = true,
   className,
 }: MarqueeProps) {
   const reduced = usePrefersReducedMotion();
-
+  const copies = [0, 1, 2, 3];
   const style: CSSProperties = {
     animation: reduced ? "none" : `marquee ${speed}s linear infinite`,
-    animationDirection: reverse ? "reverse" : "normal",
   };
 
   return (
-    <div className={cn("overflow-hidden mask-fade-x group", className)}>
+    <div className={cn("mask-fade-x overflow-hidden group", className)}>
       <div
         className={cn(
           "flex w-max",
@@ -35,10 +32,11 @@ export function Marquee({
         )}
         style={style}
       >
-        <div className="flex shrink-0">{children}</div>
-        <div className="flex shrink-0" aria-hidden>
-          {children}
-        </div>
+        {copies.map((copy) => (
+          <div key={copy} className="flex shrink-0" aria-hidden={copy > 0}>
+            {children}
+          </div>
+        ))}
       </div>
     </div>
   );

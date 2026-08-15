@@ -8,12 +8,12 @@ export function LegalLayout({
   children: ReactNode;
 }) {
   return (
-    <article className="mx-auto min-h-screen max-w-2xl px-5 py-24">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-red">Legal</p>
-      <h1 className="mt-4 font-display text-5xl uppercase">{title}</h1>
-      <div className="prose-legal mt-10 space-y-4 text-sm leading-relaxed text-muted">
-        {children}
-      </div>
+    <article className="mx-auto min-h-screen max-w-[720px] px-[22px] py-28 md:px-8">
+      <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-3">Legal</p>
+      <h1 className="mt-4 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] font-extrabold tracking-[-0.032em]">
+        {title}
+      </h1>
+      <div className="mt-8 space-y-4 text-[15px] leading-[1.68] text-ink-2">{children}</div>
     </article>
   );
 }

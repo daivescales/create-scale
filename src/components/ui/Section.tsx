@@ -9,8 +9,11 @@ type SectionProps = {
 
 export function Section({ id, className, children }: SectionProps) {
   return (
-    <section id={id} className={cn("relative w-full py-24 md:py-32", className)}>
-      <div className="mx-auto w-full max-w-[1200px] px-5 md:px-8">{children}</div>
+    <section
+      id={id}
+      className={cn("relative scroll-mt-[86px] py-[82px] md:py-[104px]", className)}
+    >
+      <div className="mx-auto w-full max-w-[1080px] px-[22px] md:px-8">{children}</div>
     </section>
   );
 }

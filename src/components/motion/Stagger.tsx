@@ -13,19 +13,14 @@ type StaggerProps = {
 
 export function Stagger({ children, delay = 0, className }: StaggerProps) {
   const reduced = usePrefersReducedMotion();
-
-  if (reduced) {
-    return <div className={className}>{children}</div>;
-  }
+  if (reduced) return <div className={className}>{children}</div>;
 
   return (
     <motion.div
       className={className}
       variants={{
         hidden: {},
-        show: {
-          transition: { staggerChildren: STAGGER, delayChildren: delay },
-        },
+        show: { transition: { staggerChildren: STAGGER, delayChildren: delay } },
       }}
       initial="hidden"
       whileInView="show"
@@ -43,20 +38,16 @@ type StaggerItemProps = {
 
 export function StaggerItem({ children, className }: StaggerItemProps) {
   const reduced = usePrefersReducedMotion();
-
-  if (reduced) {
-    return <div className={className}>{children}</div>;
-  }
+  if (reduced) return <div className={className}>{children}</div>;
 
   return (
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 20, filter: "blur(6px)" },
+        hidden: { opacity: 0, y: 16 },
         show: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: { duration: DURATION, ease: EASE },
         },
       }}

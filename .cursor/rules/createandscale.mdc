@@ -1,0 +1,97 @@
+---
+description: Create&Scale brand, stack and code rules. Always apply.
+alwaysApply: true
+---
+
+# CREATE&SCALE — PROJECT RULES
+
+## What this is
+The sales page and gated course platform for **Create&Scale**, a course by **Daive**.
+Wordmark renders as `Create&Scale` with the ampersand in red.
+
+## Voice
+Direct, calm, confident. Short sentences. No hype punctuation, no exclamation marks, no emoji anywhere.
+It should read like someone who doesn't need to convince you.
+
+**CRITICAL — the page must not explain the business model.** The VSL does that. The page's only jobs are:
+get the video watched, establish who Daive is, and qualify the reader. Never write copy that spells out
+the mechanism, the client type, the pricing structure, or the step-by-step process. If a section would
+teach someone how to do it for free, the copy is wrong. Say what it is *not*; hint at what it is.
+
+## Colour — these are the ONLY colours
+--paper     #FAFAF9   page background
+--card      #FFFFFF   cards
+--raised    #F4F4F2   inset chips, quiet fills
+--ink       #0B0B0C   headings; also the background of the VSL frame, final CTA band and footer
+--ink-2     #56565F   body text
+--ink-3     #6E6E78   labels, mono, secondary
+--line      rgba(11,11,12,.09)
+--line-2    rgba(11,11,12,.055)  inner hairlines inside cards
+--red       #E8272A   brand red: borders, glows, icons, dots, LARGE display accent words only
+--red-ink   #D91F22   red for TEXT on light, and any fill that carries white text (buttons, chips)
+--red-hot   #C81719   hover / pressed state on light
+--red-glow  #FF3B30   bright stop inside glows and the rotating border ONLY — never text, never a fill
+--red-wash  #FFF3F3   tinted callout background
+
+Accessibility rule you must not break: any fill carrying white text or a white glyph uses
+`--red-ink`, never `--red`. That includes buttons, the scroll-progress bar, the VSL badge,
+the open FAQ chevron, step number chips, the discount chip, `::selection`, and the wordmark
+ampersand (it is 19px, so it counts as small text).
+`--red` is only for: borders, glow layers, standalone icons, dots, and display type at 24px+.
+One deliberate exception, and only this one: the VSL play button is `--red` because it sits on
+the black video frame, not on paper. Whitelist it in any colour audit.
+Never introduce blue, purple, teal, green or amber. Never use default Tailwind palette classes
+(`bg-blue-500`, `text-gray-400`). Semantic tokens only.
+
+**The page is light.** Black is a deliberate accent. The complete list of permitted dark elements
+is: the VSL frame, the final CTA band, the footer, the bonus module card, the redaction bar in the
+withheld section, the story portrait's placeholder state, and — inside the paid course only — the
+lesson-player placeholder. Nothing else may be dark. No full-width dark *section* exists other than
+the final CTA band and the footer.
+
+## Type
+- Display: `font-display` = Inter Tight, weight 800, `tracking-[-0.032em]`, `leading-[1.03]`.
+- Body: `font-sans` = Inter.
+- Labels / eyebrows / stats: `font-mono` = JetBrains Mono, uppercase, `tracking-[0.16em]`, 10.5px, `text-ink-3`.
+- h1 `clamp(2.25rem, 5.4vw, 4rem)`, h2 `clamp(1.75rem, 3.6vw, 2.75rem)`, card h3 17px/700.
+- Body copy 16.5–17.5px, `leading-[1.68]`, `text-ink-2`.
+
+## Layout
+- Content max-width **1080px**. Text blocks max ~640–720px. Page padding 22px mobile / 32px desktop.
+- Section padding 82px mobile / 104px desktop. Every section gets `scroll-margin-top: 86px`
+  so anchor links don't land under the fixed nav.
+- Radii: buttons 12px, cards 16px, feature panels 20–22px.
+- Shadows are soft and low:
+  sm `0 1px 2px rgba(11,11,12,.05)`
+  md `0 1px 2px rgba(11,11,12,.04), 0 10px 30px -14px rgba(11,11,12,.16)`
+  lg `0 28px 64px -28px rgba(11,11,12,.26)`
+- Keep it SHORT. If a section can be cut without losing a job (watch / trust / qualify / buy), cut it.
+
+## Stack
+- App Router, TypeScript strict. Server Components by default; `"use client"` only for hooks,
+  browser APIs or motion.
+- Tailwind v4, CSS-first. Tokens live in `@theme` in `src/app/globals.css`. Do not create
+  `tailwind.config.ts` unless it already exists.
+- Animation: the `motion` package. `import { motion } from "motion/react"`. NEVER "framer-motion".
+- Icons: `lucide-react` only.
+- Auth: **Whop OAuth only.** There is no email/password, no separate signup, no other database
+  of users. Access is decided by `whop.users.checkAccess`.
+- No UI kit. Everything hand-built.
+
+## Copy location
+ALL user-facing text lives in `src/content/site.ts`. Components import from it, never hardcode.
+Anything unverified is marked `// EDIT:` or `// NEEDS REAL PROOF`.
+
+## Motion — present but restrained
+- Reveals use the shared primitives in `src/components/motion/`. Ease `[0.16,1,0.3,1]`,
+  duration 0.68s, stagger 0.06s, `viewport={{ once: true, margin: "-70px" }}`.
+- The one loud element is the rotating conic-gradient border on the VSL. Everything else is quiet.
+- Only animate `transform`, `opacity`, `filter`, `clip-path`. Never `width`/`height`/`top`/`left`.
+  Three whitelisted exceptions, and only these: the `--angle` custom property that drives the
+  rotating border, accordion panel `height` inside AnimatePresence, and `stroke-dasharray` on the
+  course progress rings.
+- Everything respects `prefers-reduced-motion`.
+
+## Rejection criteria
+Lorem ipsum · `any` types · console errors or hydration warnings · a section that explains the
+business model · a dark section that isn't the VSL frame, final CTA or footer · white text on `--red`.

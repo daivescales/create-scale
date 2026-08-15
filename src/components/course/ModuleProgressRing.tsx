@@ -1,30 +1,29 @@
 "use client";
 
-export function ModuleProgressRing({ value }: { value: number }) {
-  const radius = 18;
-  const circ = 2 * Math.PI * radius;
+import { VIEWPORT } from "@/lib/motion";
+import { motion } from "motion/react";
+
+export function ModuleProgressRing({ percent }: { percent: number }) {
+  const r = 18;
+  const c = 2 * Math.PI * r;
+  const offset = c - (percent / 100) * c;
 
   return (
     <svg width="44" height="44" viewBox="0 0 44 44" className="-rotate-90">
-      <circle
+      <circle cx="22" cy="22" r={r} fill="none" stroke="#F4F4F2" strokeWidth="4" />
+      <motion.circle
         cx="22"
         cy="22"
-        r={radius}
+        r={r}
         fill="none"
-        stroke="rgba(255,255,255,0.08)"
-        strokeWidth="3"
-      />
-      <circle
-        cx="22"
-        cy="22"
-        r={radius}
-        fill="none"
-        stroke="#E8272A"
-        strokeWidth="3"
-        strokeDasharray={circ}
-        strokeDashoffset={circ * (1 - value)}
-        className="transition-[stroke-dashoffset] duration-700"
+        stroke="#D91F22"
+        strokeWidth="4"
         strokeLinecap="round"
+        strokeDasharray={c}
+        initial={{ strokeDashoffset: c }}
+        whileInView={{ strokeDashoffset: offset }}
+        viewport={VIEWPORT}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       />
     </svg>
   );

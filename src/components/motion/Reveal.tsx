@@ -10,28 +10,18 @@ type RevealProps = {
   children: ReactNode;
   delay?: number;
   y?: number;
-  blur?: boolean;
   className?: string;
 };
 
-export function Reveal({
-  children,
-  delay = 0,
-  y = 24,
-  blur = true,
-  className,
-}: RevealProps) {
+export function Reveal({ children, delay = 0, y = 18, className }: RevealProps) {
   const reduced = usePrefersReducedMotion();
-
-  if (reduced) {
-    return <div className={className}>{children}</div>;
-  }
+  if (reduced) return <div className={className}>{children}</div>;
 
   return (
     <motion.div
       className={cn(className)}
-      initial={{ opacity: 0, y, filter: blur ? "blur(8px)" : "none" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT}
       transition={{ duration: DURATION, delay, ease: EASE }}
     >

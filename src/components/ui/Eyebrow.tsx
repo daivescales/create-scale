@@ -7,11 +7,11 @@ type EyebrowProps = {
   className?: string;
 };
 
-export function Eyebrow({ children, dot = false, className }: EyebrowProps) {
+export function Eyebrow({ children, dot = true, className }: EyebrowProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted",
+        "inline-flex items-center gap-2 rounded-full border border-line bg-card px-[14px] py-1.5 shadow-sm",
         className,
       )}
     >
@@ -21,7 +21,9 @@ export function Eyebrow({ children, dot = false, className }: EyebrowProps) {
           className="h-1.5 w-1.5 rounded-full bg-red [animation:pulse-dot_2s_ease-in-out_infinite]"
         />
       ) : null}
-      {children}
+      <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-3">
+        {children}
+      </span>
     </span>
   );
 }

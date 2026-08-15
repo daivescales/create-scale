@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Anton, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const anton = Anton({
-  weight: "400",
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-anton",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -25,42 +26,28 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.brand.domain),
   title: {
-    default: `${site.brand.product} | ${site.brand.name}`,
+    default: site.brand.name,
     template: `%s | ${site.brand.name}`,
   },
   description: site.hero.sub,
-  keywords: [
-    "Creator Product Scaling",
-    "Daive",
-    "Whop",
-    "Shopify",
-    "creator products",
-    "vibecoding",
-  ],
   openGraph: {
     type: "website",
     siteName: site.brand.name,
-    title: `${site.brand.product} | ${site.brand.name}`,
+    title: site.brand.name,
     description: site.hero.sub,
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
-  twitter: {
-    card: "summary_large_image",
-  },
-  robots: { index: true, follow: true },
-  icons: {
-    icon: "/favicon.ico",
-  },
+  twitter: { card: "summary_large_image" },
+  icons: { icon: "/favicon.ico" },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
+      className={`${interTight.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-black text-white font-sans antialiased selection:bg-red selection:text-white">
+      <body className="bg-paper text-ink font-sans antialiased selection:bg-red-ink selection:text-white">
         {children}
       </body>
     </html>
