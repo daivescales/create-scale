@@ -54,7 +54,7 @@ export function CheckoutEmbed({
         theme="dark"
         themeOptions={{
           accentColor: "#D91F22",
-          backgroundColor: "#131316",
+          backgroundColor: "#26272B",
           borderRadius: 8,
         }}
         returnUrl={`${siteUrl}/welcome`}
