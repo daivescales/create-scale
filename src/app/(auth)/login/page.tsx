@@ -22,21 +22,23 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <>
       <Frame>
-        <div className="p-7 md:p-8">
-          <h1 className="font-display text-[28px] font-extrabold tracking-[-0.033em] text-ink">
+        <div className="p-8">
+          <h1 className="font-display text-[24px] font-bold text-white">
             {site.ui.login.heading}
           </h1>
-          <p className="mt-2 text-[14.5px] leading-[1.68] text-ink">
-            {site.ui.login.sub}
+          <p className="mt-2 text-[14.5px] leading-[1.62] text-ash">
+            Log in with the Whop account you bought with.
           </p>
 
           {error === "no_access" ? (
-            <div className="mt-5 rounded-[10px] border border-red/40 bg-red-wash px-4 py-3 text-[13.5px] text-ink">
-              <p className="font-semibold">{site.ui.login.noAccessTitle}</p>
-              <p className="mt-1 text-ink">{site.ui.login.noAccessBody}</p>
+            <div className="mt-5 rounded-[8px] border border-red-line bg-red-wash px-4 py-3 text-[13.5px] text-ash">
+              <p className="font-semibold text-white">
+                {site.ui.login.noAccessTitle}
+              </p>
+              <p className="mt-1">{site.ui.login.noAccessBody}</p>
               <a
                 href="/checkout"
-                className="mt-3 inline-block text-red-ink underline-offset-2 hover:underline"
+                className="mt-3 inline-block text-red-text underline-offset-2 hover:underline"
               >
                 {site.ui.login.getAccess}
               </a>
@@ -44,7 +46,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           ) : null}
 
           {error === "state" || error === "unknown" ? (
-            <div className="mt-5 rounded-[10px] border border-red/40 bg-red-wash px-4 py-3 text-[13.5px] text-ink">
+            <div className="mt-5 rounded-[8px] border border-red-line bg-red-wash px-4 py-3 text-[13.5px] text-ash">
               {site.ui.login.genericError}
             </div>
           ) : null}
@@ -57,9 +59,12 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </div>
         </div>
       </Frame>
-      <p className="mt-6 text-center text-[13.5px] text-ink">
+      <p className="mt-6 text-center text-[13.5px] text-ash-dim">
         {site.ui.login.noAccessYet}{" "}
-        <a href="/checkout" className="text-ink underline-offset-2 hover:underline">
+        <a
+          href="/checkout"
+          className="text-ash underline-offset-2 transition-colors hover:text-white hover:underline"
+        >
           {site.ui.login.getAccess}
         </a>
       </p>

@@ -10,12 +10,12 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-5 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-bg px-5 text-center">
       <Wordmark />
-      <h1 className="mt-10 font-display text-[clamp(2.5rem,8vw,4.5rem)] font-extrabold leading-none tracking-[-0.033em] text-ink">
+      <h1 className="mt-10 font-display text-[clamp(2.5rem,8vw,4.5rem)] font-bold leading-none tracking-[-0.025em] text-white">
         This page failed to load.
       </h1>
-      <p className="mt-4 text-ink">Reload the page or go back home.</p>
+      <p className="mt-4 text-ash">Reload the page or go back home.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Button variant="quiet" size="lg" onClick={reset}>
           Try again

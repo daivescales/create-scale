@@ -69,9 +69,9 @@ export function CourseShell({ session, children, discordUrl }: CourseShellProps)
   const firstName = session.name.split(" ")[0] || site.brand.author;
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="min-h-screen bg-bg text-ash">
       <div className="flex min-h-screen">
-        <aside className="hidden w-[280px] shrink-0 border-r border-line bg-card lg:flex lg:flex-col">
+        <aside className="hidden w-[280px] shrink-0 border-r border-line bg-surface lg:flex lg:flex-col">
           <SidebarBody
             progress={progress}
             percent={percent}
@@ -81,7 +81,7 @@ export function CourseShell({ session, children, discordUrl }: CourseShellProps)
           />
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex items-center gap-3 border-b border-line bg-card px-4 py-3 lg:hidden">
+          <div className="flex items-center gap-3 border-b border-line bg-surface px-4 py-3 lg:hidden">
             <button
               type="button"
               aria-label="Open course menu"
@@ -113,7 +113,7 @@ export function CourseShell({ session, children, discordUrl }: CourseShellProps)
             />
             <motion.aside
               ref={drawerRef}
-              className="fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col border-r border-line bg-card lg:hidden"
+              className="fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col border-r border-line bg-surface lg:hidden"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
@@ -174,13 +174,13 @@ function SidebarBody({
         ))}
       </nav>
       <div className="border-t border-line px-4 py-4">
-        <div className="mb-3 h-[3px] overflow-hidden rounded-full bg-raised">
+        <div className="mb-3 h-[3px] overflow-hidden rounded-full bg-surface-2">
           <div
             className="h-full origin-left bg-red-ink transition-transform duration-300"
             style={{ transform: `scaleX(${percent / 100})` }}
           />
         </div>
-        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
+        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ash">
           {percent}% complete
         </p>
         <div className="mt-3 flex items-center gap-2">
@@ -199,7 +199,7 @@ function SidebarBody({
         <div className="mt-3 flex items-center gap-3">
           <Link
             href="/api/auth/logout"
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ash"
           >
             <LogOut size={13} />
             {site.ui.logOut}
@@ -209,7 +209,7 @@ function SidebarBody({
               href={discordUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[13px] font-medium text-ink"
+              className="text-[13px] font-medium text-ash"
             >
               {site.ui.community}
             </a>
@@ -244,7 +244,7 @@ function ModuleGroup({
         className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left hover:bg-ink/[0.045]"
       >
         <span className="text-[13.5px] font-semibold">{mod.title}</span>
-        <span className="font-mono text-[10.5px] font-medium text-ink">
+        <span className="font-mono text-[10.5px] font-medium text-ash">
           {done}/{mod.lessons.length}
         </span>
       </button>
@@ -262,8 +262,8 @@ function ModuleGroup({
                   className={cn(
                     "flex items-center gap-2 rounded-md py-1.5 pr-2 pl-2 text-[13px]",
                     current
-                      ? "border-l-2 border-red bg-red-wash text-ink"
-                      : "text-ink hover:bg-ink/[0.045]",
+                      ? "border-l-2 border-red bg-red-wash text-ash"
+                      : "text-ash hover:bg-ink/[0.045]",
                   )}
                 >
                   {completed ? (

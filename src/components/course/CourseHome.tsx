@@ -24,20 +24,20 @@ export function CourseHome({
 
   return (
     <div>
-      <h1 className="font-display text-[32px] font-extrabold tracking-[-0.033em] text-ink">
+      <h1 className="font-display text-[32px] font-bold tracking-[-0.025em] text-white">
         Welcome back, {firstName}.
       </h1>
       {next ? (
         <div className="mt-8 max-w-[560px]">
           <Frame>
             <div className="p-6">
-              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
+              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ash">
                 {next.module.title}
               </p>
-              <h2 className="mt-2 font-display text-[22px] font-bold tracking-[-0.02em] text-ink">
+              <h2 className="mt-2 font-display text-[22px] font-bold tracking-[-0.02em] text-ash">
                 {next.lesson.title}
               </h2>
-              <p className="mt-1 font-mono text-[10.5px] font-medium text-ink">
+              <p className="mt-1 font-mono text-[10.5px] font-medium text-ash">
                 {next.lesson.duration}
               </p>
               <div className="mt-5">
@@ -69,7 +69,7 @@ export function CourseHome({
                 card={mod.card}
                 meta={
                   <div className="mt-4 flex items-center justify-between">
-                    <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
+                    <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ash">
                       {done}/{mod.lessons.length}
                     </p>
                     <ModuleProgressRing percent={percent} />

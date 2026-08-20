@@ -53,13 +53,13 @@ export function LessonView({
   return (
     <div>
       <LessonPlayer lessonId={lessonId} videoUrl={lesson.videoUrl} />
-      <p className="mt-6 font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
+      <p className="mt-6 font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ash">
         {moduleTitle} · {lessonNumber}
       </p>
-      <h1 className="mt-2 font-display text-[28px] font-extrabold tracking-[-0.033em] text-ink">
+      <h1 className="mt-2 font-display text-[28px] font-bold tracking-[-0.025em] text-white">
         {lesson.title}
       </h1>
-      <p className="mt-3 max-w-[640px] leading-[1.66] text-ink">{lesson.description}</p>
+      <p className="mt-3 max-w-[640px] leading-[1.66] text-ash">{lesson.description}</p>
       <button
         type="button"
         onClick={() => void patchLesson(lessonId, { completed: !done })}
@@ -67,7 +67,7 @@ export function LessonView({
           "mt-6 inline-flex items-center gap-2 rounded-xl px-[18px] py-[10px] text-sm font-semibold transition-all duration-300",
           done
             ? "bg-red-ink text-white"
-            : "border border-line bg-card text-ink hover:border-[rgba(11,11,12,.2)]",
+            : "border border-line bg-surface text-ash hover:border-[rgba(11,11,12,.2)]",
         )}
       >
         <motion.span
@@ -82,7 +82,7 @@ export function LessonView({
         {prev ? (
           <Button variant="quiet" href={prev.href} className="h-auto justify-start py-4">
             <span className="text-left">
-              <span className="block font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
+              <span className="block font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ash">
                 ← {site.ui.previousLesson}
               </span>
               <span className="mt-1 block">{prev.title}</span>
