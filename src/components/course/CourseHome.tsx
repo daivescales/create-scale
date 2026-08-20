@@ -1,7 +1,7 @@
 "use client";
 
 import { ModuleCard } from "@/components/ModuleCard";
-import { TraceBorder } from "@/components/motion";
+import { Frame } from "@/components/ui/Frame";
 import { ModuleProgressRing } from "@/components/course/ModuleProgressRing";
 import { Button } from "@/components/ui/Button";
 import { allLessons, lessonId, modules } from "@/content/course";
@@ -29,7 +29,7 @@ export function CourseHome({
       </h1>
       {next ? (
         <div className="mt-8 max-w-[560px]">
-          <TraceBorder speed={10} innerClassName="bg-card">
+          <Frame>
             <div className="p-6">
               <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
                 {next.module.title}
@@ -46,7 +46,7 @@ export function CourseHome({
                 </Button>
               </div>
             </div>
-          </TraceBorder>
+          </Frame>
         </div>
       ) : null}
       <div className="mt-10 grid gap-4 md:grid-cols-2">

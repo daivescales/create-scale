@@ -1,4 +1,4 @@
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Label } from "@/components/ui/Label";
 import type { ReactNode } from "react";
 
 type SectionHeadProps = {
@@ -9,11 +9,13 @@ type SectionHeadProps = {
 
 export function SectionHead({ eyebrow, split, lead }: SectionHeadProps) {
   return (
-    <div className="mx-auto mb-11 max-w-[660px] text-center">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <div className="mt-[18px] text-ink">{split}</div>
+    <div className="mb-11 max-w-[720px]">
+      <Label>{eyebrow}</Label>
+      <div className="mt-5 font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-[1.05] tracking-[-0.025em] text-white">
+        {split}
+      </div>
       {lead ? (
-        <p className="mx-auto mt-4 max-w-[660px] text-[16.5px] leading-[1.66] text-balance text-ink md:text-[17.5px]">
+        <p className="mt-4 max-w-[620px] text-[15.5px] leading-[1.62] text-ash md:text-[16.5px]">
           {lead}
         </p>
       ) : null}

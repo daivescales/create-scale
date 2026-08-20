@@ -1,118 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #fafaf9;
-  --color-card: #ffffff;
-  --color-raised: #f3f3f1;
-  --color-ink: #0b0b0c;
-  --color-line: rgba(11, 11, 12, 0.11);
-  --color-line-2: rgba(11, 11, 12, 0.07);
+  --color-bg: #0d0d0f;
+  --color-surface: #131316;
+  --color-surface-2: #191920;
+  --color-line: #26262c;
+  --color-line-2: #1d1d22;
+  --color-white: #f5f5f6;
+  --color-ash: #a0a0a8;
+  --color-ash-dim: #7e7e88;
   --color-red: #e8272a;
   --color-red-ink: #d91f22;
-  --color-red-hot: #c81719;
-  --color-red-glow: #ff3b30;
-  --color-red-wash: #fff1f1;
-  --color-red-trace: rgba(232, 39, 42, 0.22);
+  --color-red-text: #ff3d40;
+  --color-red-line: rgba(232, 39, 42, 0.38);
+  --color-red-wash: rgba(232, 39, 42, 0.1);
 
   --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --shadow-sm: 0 1px 2px rgba(11, 11, 12, 0.05);
-  --shadow-md: 0 1px 2px rgba(11, 11, 12, 0.04),
-    0 10px 30px -14px rgba(11, 11, 12, 0.16);
-  --shadow-lg: 0 28px 64px -28px rgba(11, 11, 12, 0.24);
+  --radius-chip: 4px;
+  --radius-card: 8px;
+  --radius-panel: 10px;
 
   --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@property --draw {
-  syntax: "<number>";
-  initial-value: 0;
-  inherits: false;
-}
-
-@keyframes border-trace {
-  to {
-    --angle: 360deg;
-  }
-}
-
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.4;
-    transform: scale(0.85);
-  }
-}
-
-@keyframes badge-float {
-  0%,
-  100% {
-    transform: translate(-50%, 0);
-  }
-  50% {
-    transform: translate(-50%, -6px);
-  }
-}
-
-@keyframes ripple {
-  from {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  to {
-    transform: scale(1.75);
-    opacity: 0;
-  }
-}
-
-@keyframes shimmer {
-  100% {
-    transform: translateX(280%);
-  }
-}
-
-@keyframes scanline {
-  0% {
-    transform: translateY(-40%);
-  }
-  100% {
-    transform: translateY(220%);
-  }
-}
-
-/* Module card border: draws clockwise from the top-left on hover, undraws on leave.
-   Registered custom properties are transitionable in Chromium, Safari and Firefox 128+.
-   Where they aren't, the ring simply snaps on — acceptable degradation, do not add a fallback. */
-.card-border {
-  --draw: 0;
-  transition: --draw 0.55s var(--ease-brand);
-}
-.group:hover .card-border {
-  --draw: 1;
-}
-.group:not(:hover) .card-border {
-  transition-duration: 0.4s;
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 .balance {
   text-wrap: balance;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
 }
 
 ::-webkit-scrollbar {
@@ -120,15 +39,15 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-paper);
+  background: #0d0d0f;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8d8d4;
+  background: #26262c;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-red-ink);
+  background: #3a3a42;
 }
 
 a:focus-visible,
@@ -137,7 +56,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--color-red-ink);
+  outline: 2px solid var(--color-red-text);
   outline-offset: 3px;
 }
 

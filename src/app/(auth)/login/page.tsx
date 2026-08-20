@@ -1,4 +1,4 @@
-import { TraceBorder } from "@/components/motion";
+import { Frame } from "@/components/ui/Frame";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
 import { ArrowRight } from "lucide-react";
@@ -21,13 +21,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
   return (
     <>
-      <TraceBorder
-        radius="20px"
-        inner="18px"
-        speed={10}
-        thickness={1}
-        innerClassName="bg-card"
-      >
+      <Frame>
         <div className="p-7 md:p-8">
           <h1 className="font-display text-[28px] font-extrabold tracking-[-0.033em] text-ink">
             {site.ui.login.heading}
@@ -62,7 +56,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             </Button>
           </div>
         </div>
-      </TraceBorder>
+      </Frame>
       <p className="mt-6 text-center text-[13.5px] text-ink">
         {site.ui.login.noAccessYet}{" "}
         <a href="/checkout" className="text-ink underline-offset-2 hover:underline">

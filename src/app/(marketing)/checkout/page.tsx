@@ -1,5 +1,5 @@
 import { CheckoutEmbed } from "@/components/CheckoutEmbed";
-import { TraceBorder } from "@/components/motion";
+import { Frame } from "@/components/ui/Frame";
 import { site } from "@/content/site";
 import { priceParts } from "@/lib/money";
 import { Check, Info, Lock } from "lucide-react";
@@ -26,7 +26,7 @@ export default function CheckoutPage() {
       />
       <div className="relative mx-auto max-w-[1040px] px-[22px] pt-[112px] pb-24 md:px-8">
         <div className="grid gap-11 min-[960px]:grid-cols-[1fr_1.05fr] min-[960px]:gap-11">
-          <TraceBorder radius="20px" inner="18px" innerClassName="bg-card">
+          <Frame>
             <div className="p-7 md:p-8">
               <h1 className="font-display text-[24px] font-extrabold tracking-[-0.03em] text-ink">
                 {site.checkout.title}
@@ -78,7 +78,7 @@ export default function CheckoutPage() {
                 {termsAfter}
               </p>
             </div>
-          </TraceBorder>
+          </Frame>
 
           <div className="rounded-[20px] border border-line bg-card p-5 shadow-md md:p-6">
             <CheckoutEmbed

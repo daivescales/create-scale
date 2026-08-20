@@ -1,6 +1,6 @@
 "use client";
 
-import { TraceBorder } from "@/components/motion";
+import { Frame } from "@/components/ui/Frame";
 import { usePrefersReducedMotion } from "@/components/motion/usePrefersReducedMotion";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
@@ -43,7 +43,7 @@ export function VSL() {
         </span>
       </div>
 
-      <TraceBorder radius="22px" inner="20px" speed={9} thickness={1.5} glow>
+      <Frame flush>
         <div className="relative aspect-video w-full bg-ink bg-[radial-gradient(ellipse_at_50%_42%,rgba(232,39,42,.2),transparent_62%)]">
           {embed ? (
             <iframe
@@ -111,7 +111,7 @@ export function VSL() {
             </>
           )}
         </div>
-      </TraceBorder>
+      </Frame>
 
       <div className="mt-5 flex justify-center">
         <Button variant="primary" size="lg" href={site.hero.primaryCta.href}>

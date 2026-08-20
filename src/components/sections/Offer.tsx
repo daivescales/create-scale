@@ -1,4 +1,5 @@
-import { SplitText, Stagger, StaggerItem, TraceBorder } from "@/components/motion";
+import { SplitText, Stagger, StaggerItem } from "@/components/motion";
+import { Frame } from "@/components/ui/Frame";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -23,12 +24,7 @@ export function Offer() {
         }
       />
       <div className="mx-auto max-w-[600px]">
-        <TraceBorder
-          radius="22px"
-          inner="20px"
-          speed={9}
-          innerClassName="bg-card"
-        >
+        <Frame>
           <div className="p-8 md:p-10">
             <div className="flex flex-wrap items-end gap-[11px]">
               <p className="font-display text-[60px] font-extrabold leading-[0.92] tracking-[-0.048em] text-ink">
@@ -71,7 +67,7 @@ export function Offer() {
               {site.offer.secure}
             </p>
           </div>
-        </TraceBorder>
+        </Frame>
       </div>
     </Section>
   );

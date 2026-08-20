@@ -1,7 +1,7 @@
 import { Reveal, SplitText } from "@/components/motion";
 import { StoryPortrait } from "@/components/StoryPortrait";
 import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Label } from "@/components/ui/Label";
 import { site } from "@/content/site";
 import type { Metadata } from "next";
 
@@ -18,7 +18,7 @@ export default function WhoAmIPage() {
           <StoryPortrait />
         </div>
         <div className="max-w-[620px]">
-          <Eyebrow>{site.whoAmI.eyebrow}</Eyebrow>
+          <Label>{site.whoAmI.eyebrow}</Label>
           <SplitText
             as="h2"
             text={site.whoAmI.headline}

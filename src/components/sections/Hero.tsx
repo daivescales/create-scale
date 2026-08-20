@@ -2,7 +2,7 @@
 
 import { Reveal, SplitText } from "@/components/motion";
 import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Label } from "@/components/ui/Label";
 import { VSL } from "@/components/VSL";
 import { site } from "@/content/site";
 
@@ -20,7 +20,7 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-[1120px] px-[22px] md:px-8">
         <div className="flex justify-center">
-          <Eyebrow>{site.hero.eyebrow}</Eyebrow>
+          <Label>{site.hero.eyebrow}</Label>
         </div>
         <SplitText
           as="h1"
