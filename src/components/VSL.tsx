@@ -1,18 +1,14 @@
 "use client";
 
-import { Frame } from "@/components/ui/Frame";
-import { usePrefersReducedMotion } from "@/components/motion/usePrefersReducedMotion";
 import { Button } from "@/components/ui/Button";
+import { Frame } from "@/components/ui/Frame";
 import { site } from "@/content/site";
-import { cn } from "@/lib/utils";
 import { Volume2 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState } from "react";
 
 export function VSL() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
-  const reduced = usePrefersReducedMotion();
   const embed = site.hero.video.embedUrl;
 
   const play = () => {
@@ -25,26 +21,9 @@ export function VSL() {
   };
 
   return (
-    <div className="relative mx-auto mt-[46px] max-w-[860px]">
-      <div
-        className={cn(
-          "absolute -top-[15px] left-1/2 z-20 flex items-center gap-2 whitespace-nowrap rounded-full bg-red-ink px-4 py-[7px] shadow-[0_10px_26px_-10px_rgba(217,31,34,.75)]",
-          reduced
-            ? "-translate-x-1/2"
-            : "[animation:badge-float_3.2s_ease-in-out_infinite]",
-        )}
-      >
-        <span
-          aria-hidden
-          className="h-1.5 w-1.5 rounded-full bg-white [animation:pulse-dot_2s_ease-in-out_infinite]"
-        />
-        <span className="font-mono text-[9.5px] font-medium uppercase tracking-[0.18em] text-white">
-          {site.hero.videoBadge}
-        </span>
-      </div>
-
+    <div className="mt-12 max-w-[900px]">
       <Frame flush>
-        <div className="relative aspect-video w-full bg-ink bg-[radial-gradient(ellipse_at_50%_42%,rgba(232,39,42,.2),transparent_62%)]">
+        <div className="relative aspect-video w-full bg-[#08080A]">
           {embed ? (
             <iframe
               src={embed}
@@ -74,59 +53,39 @@ export function VSL() {
                 controls={started}
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <AnimatePresence>
-                {!started ? (
-                  <motion.button
-                    type="button"
-                    aria-label="Play the video"
-                    onClick={play}
-                    initial={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.32 }}
-                    className="absolute inset-0 z-10 flex items-center justify-center"
-                  >
-                    <span
-                      aria-hidden
-                      className="absolute h-20 w-20 rounded-full border border-white/30 [animation:ripple_2.4s_ease-out_infinite]"
-                    />
-                    <span
-                      aria-hidden
-                      className="absolute h-20 w-20 rounded-full border border-white/30 [animation:ripple_2.4s_ease-out_1.3s_infinite]"
-                    />
-                    <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-red shadow-[0_0_44px_-6px_rgba(232,39,42,.85)] transition-transform duration-300 hover:scale-[1.07]">
-                      <span className="ml-1 h-0 w-0 border-y-[10px] border-l-[16px] border-y-transparent border-l-white" />
+              {!started ? (
+                <button
+                  type="button"
+                  aria-label="Play the video"
+                  onClick={play}
+                  className="absolute inset-0 z-10 flex items-center justify-center"
+                >
+                  <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-red-ink transition-transform duration-200 hover:scale-[1.04]">
+                    <span className="ml-1 h-0 w-0 border-y-[9px] border-l-[14px] border-y-transparent border-l-white" />
+                  </span>
+                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 to-transparent px-4 py-3">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-white/70">
+                      <Volume2 size={13} />
+                      {site.ui.soundOn}
                     </span>
-                    <span className="absolute inset-x-0 bottom-0 flex items-center justify-between px-[17px] py-[13px]">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-white/75">
-                        <Volume2 size={12} />
-                        {site.ui.soundOn}
-                      </span>
-                      <span className="font-mono text-[10.5px] text-white/75">
-                        {site.hero.video.duration}
-                      </span>
+                    <span className="font-mono text-[10.5px] text-white/70">
+                      {site.hero.video.duration}
                     </span>
-                  </motion.button>
-                ) : null}
-              </AnimatePresence>
+                  </span>
+                </button>
+              ) : null}
             </>
           )}
         </div>
       </Frame>
 
-      <div className="mt-5 flex justify-center">
+      <p className="mt-4 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-ash-dim">
+        {site.hero.videoBadge}
+      </p>
+      <div className="mt-7">
         <Button variant="primary" size="lg" href={site.hero.primaryCta.href}>
           {site.hero.primaryCta.label}
         </Button>
-      </div>
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
-        {site.hero.micro.map((item, index) => (
-          <span key={item} className="inline-flex items-center gap-3">
-            {index > 0 ? (
-              <span aria-hidden className="h-1 w-1 rotate-45 bg-red" />
-            ) : null}
-            {item}
-          </span>
-        ))}
       </div>
     </div>
   );
