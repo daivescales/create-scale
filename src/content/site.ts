@@ -4,14 +4,12 @@ export type Cta = {
 };
 
 export type InsideCard = {
+  n: string;
   label: string;
-  line1: string;
-  line2: string;
-  art: "a1" | "a2" | "a3" | "a4" | "a5" | "a6";
-  tex: "grid" | "diag" | "dots" | "rings";
   title: string;
   body: string;
   image: string;
+  tex: "grid" | "diag" | "dots";
 };
 
 export type Site = {
@@ -42,7 +40,6 @@ export type Site = {
     accentWord: string;
     sub: string;
     cards: readonly InsideCard[];
-    pill: string;
   };
   offer: {
     eyebrow: string;
@@ -162,26 +159,25 @@ export const site = {
     accentWord: "one",
     sub: "Named, not explained. The video walks you through exactly what each one covers.",
     cards: [
-      { label: "Module 1", line1: "Client", line2: "Selection", art: "a1", tex: "grid",
+      { n: "01", label: "Module 1", tex: "grid",
         title: "Client Selection",
         body: "Who is actually worth building for — and who will waste three weeks of your life.", image: "" },
-      { label: "Module 2", line1: "The", line2: "Approach", art: "a2", tex: "diag",
+      { n: "02", label: "Module 2", tex: "diag",
         title: "The Approach",
         body: "Getting a yes from people who ignore almost everyone. Word for word.", image: "" },
-      { label: "Module 3", line1: "Product", line2: "Build", art: "a3", tex: "dots",
+      { n: "03", label: "Module 3", tex: "dots",
         title: "The Product Build",
         body: "Turning a yes into a finished digital product their brand can actually sell.", image: "" },
-      { label: "Module 4", line1: "The", line2: "Payday", art: "a4", tex: "rings",
+      { n: "04", label: "Module 4", tex: "grid",
         title: "The Payday",
         body: "The part almost everyone gets wrong — and why it decides whether this is a job or an asset.", image: "" },
-      { label: "Mentorship", line1: "1:1", line2: "Mentorship", art: "a5", tex: "dots",
+      { n: "05", label: "Mentorship", tex: "diag",
         title: "Direct Access To Me",
         body: "Inside Discord. Bring me the deal, the build, or the thing that isn't working.", image: "" },
-      { label: "Community", line1: "The", line2: "Room", art: "a6", tex: "grid",
+      { n: "06", label: "Community", tex: "dots",
         title: "The Room",
         body: "Everyone in there is chasing the exact same outcome you are. That's the point.", image: "" },
     ],
-    pill: "Included",
   },
 
   offer: {
