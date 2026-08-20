@@ -18,7 +18,7 @@ export function Frame({
     <Tag
       className={cn(
         "overflow-hidden rounded-[10px] border border-line border-t-2 border-t-red",
-        flush ? "bg-[#08080A]" : "bg-surface",
+        flush ? "bg-black" : "bg-surface",
         className,
       )}
     >

@@ -9,13 +9,13 @@ type SectionHeadProps = {
 
 export function SectionHead({ eyebrow, split, lead }: SectionHeadProps) {
   return (
-    <div className="mb-11 max-w-[720px]">
-      <Label>{eyebrow}</Label>
-      <div className="mt-5 font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-[1.05] tracking-[-0.025em] text-white">
+    <div className="mx-auto mb-12 max-w-[680px] text-center">
+      <Label center>{eyebrow}</Label>
+      <div className="mt-4 font-display text-[clamp(1.75rem,3.4vw,2.6rem)] font-bold tracking-[-0.028em] text-balance text-white">
         {split}
       </div>
       {lead ? (
-        <p className="mt-4 max-w-[620px] text-[15.5px] leading-[1.62] text-ash md:text-[16.5px]">
+        <p className="mx-auto mt-4 max-w-[600px] text-[16px] leading-[1.62] text-ash">
           {lead}
         </p>
       ) : null}

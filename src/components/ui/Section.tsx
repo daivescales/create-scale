@@ -11,9 +11,9 @@ export function Section({ id, className, children }: SectionProps) {
   return (
     <section
       id={id}
-      className={cn("relative scroll-mt-[80px] py-[72px] md:py-[88px]", className)}
+      className={cn("relative scroll-mt-[80px] py-[76px] md:py-[96px]", className)}
     >
-      <div className="mx-auto w-full max-w-[1080px] px-[22px] md:px-8">{children}</div>
+      <div className="mx-auto w-full max-w-[1120px] px-[22px] md:px-8">{children}</div>
     </section>
   );
 }

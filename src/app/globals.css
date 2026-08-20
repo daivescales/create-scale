@@ -1,22 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0d0d0f;
-  --color-surface: #131316;
-  --color-surface-2: #191920;
-  --color-line: #26262c;
-  --color-line-2: #1d1d22;
+  --color-bg: #1d1e21;
+  --color-surface: #26272b;
+  --color-surface-2: #2e2f34;
+  --color-black: #0e0e10;
+  --color-line: #33343a;
+  --color-line-2: #2a2b30;
   --color-white: #f5f5f6;
-  --color-ash: #a0a0a8;
-  --color-ash-dim: #7e7e88;
+  --color-ash: #a8a8b0;
+  --color-ash-dim: #9494a0;
   --color-red: #e8272a;
   --color-red-ink: #d91f22;
   --color-red-text: #ff3d40;
-  --color-red-line: rgba(232, 39, 42, 0.38);
-  --color-red-wash: rgba(232, 39, 42, 0.1);
+  --color-red-line: rgba(232, 39, 42, 0.4);
+  --color-red-wash: rgba(232, 39, 42, 0.12);
 
   --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --radius-chip: 4px;
@@ -39,15 +41,15 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0d0d0f;
+  background: #1d1e21;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #26262c;
+  background: #33343a;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a42;
+  background: #4a4b53;
 }
 
 a:focus-visible,
