@@ -1,5 +1,6 @@
 import { ModuleCard } from "@/components/ModuleCard";
-import { SplitText, Stagger, StaggerItem } from "@/components/motion";
+import { Stagger, StaggerItem } from "@/components/motion";
+import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Section } from "@/components/ui/Section";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { site } from "@/content/site";
@@ -10,11 +11,10 @@ export function Inside() {
       <SectionHead
         eyebrow={site.inside.eyebrow}
         split={
-          <SplitText
+          <AccentHeading
             as="h2"
             text={site.inside.headline}
             accentWord={site.inside.accentWord}
-            className="font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-extrabold leading-[1.03] tracking-[-0.033em] text-ink"
           />
         }
         lead={site.inside.sub}

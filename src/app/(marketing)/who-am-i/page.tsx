@@ -1,5 +1,6 @@
-import { Reveal, SplitText } from "@/components/motion";
+import { Reveal } from "@/components/motion";
 import { StoryPortrait } from "@/components/StoryPortrait";
+import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { Label } from "@/components/ui/Label";
 import { site } from "@/content/site";
@@ -19,7 +20,7 @@ export default function WhoAmIPage() {
         </div>
         <div className="max-w-[620px]">
           <Label>{site.whoAmI.eyebrow}</Label>
-          <SplitText
+          <AccentHeading
             as="h2"
             text={site.whoAmI.headline}
             accentWord={site.whoAmI.accentWord}

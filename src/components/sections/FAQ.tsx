@@ -1,6 +1,6 @@
 "use client";
 
-import { SplitText } from "@/components/motion";
+import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Section } from "@/components/ui/Section";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { site } from "@/content/site";
@@ -18,11 +18,10 @@ export function FAQ() {
       <SectionHead
         eyebrow={site.faq.eyebrow}
         split={
-          <SplitText
+          <AccentHeading
             as="h2"
             text={site.faq.headline}
             accentWord={site.faq.accentWord}
-            className="font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-extrabold leading-[1.03] tracking-[-0.033em] text-ink"
           />
         }
       />
@@ -57,7 +56,6 @@ export function FAQ() {
                   />
                 </span>
               </button>
-              {/* Whitelisted height animation inside AnimatePresence */}
               <AnimatePresence initial={false}>
                 {expanded ? (
                   <motion.div

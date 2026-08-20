@@ -1,5 +1,5 @@
 import { Mark } from "@/components/Mark";
-import { SplitText } from "@/components/motion";
+import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
 
@@ -14,7 +14,7 @@ export function FinalCTA() {
         <div className="mb-7 flex justify-center text-white">
           <Mark className="h-9" />
         </div>
-        <SplitText
+        <AccentHeading
           as="h2"
           text={site.final.headline}
           accentWord={site.final.accentWord}

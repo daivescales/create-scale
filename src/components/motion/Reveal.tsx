@@ -9,18 +9,17 @@ import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 type RevealProps = {
   children: ReactNode;
   delay?: number;
-  y?: number;
   className?: string;
 };
 
-export function Reveal({ children, delay = 0, y = 16, className }: RevealProps) {
+export function Reveal({ children, delay = 0, className }: RevealProps) {
   const reduced = usePrefersReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
 
   return (
     <motion.div
       className={cn(className)}
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT}
       transition={{ duration: DURATION, delay, ease: EASE }}

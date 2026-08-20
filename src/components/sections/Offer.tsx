@@ -1,6 +1,7 @@
-import { SplitText, Stagger, StaggerItem } from "@/components/motion";
-import { Frame } from "@/components/ui/Frame";
+import { Stagger, StaggerItem } from "@/components/motion";
+import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
+import { Frame } from "@/components/ui/Frame";
 import { Section } from "@/components/ui/Section";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { site } from "@/content/site";
@@ -15,11 +16,10 @@ export function Offer() {
       <SectionHead
         eyebrow={site.offer.eyebrow}
         split={
-          <SplitText
+          <AccentHeading
             as="h2"
             text={site.offer.headline}
             accentWord={site.offer.accentWord}
-            className="font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-extrabold leading-[1.03] tracking-[-0.033em] text-ink"
           />
         }
       />
