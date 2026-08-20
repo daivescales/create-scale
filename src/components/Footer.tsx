@@ -8,44 +8,44 @@ export function Footer() {
   const socials = site.footer.socials.filter((item) => item.href);
 
   return (
-    <footer className="border-t border-white/[0.09] bg-ink text-white">
-      <div className="mx-auto grid max-w-[1120px] gap-10 px-[22px] py-14 md:grid-cols-[2fr_1fr_1fr] md:px-8">
+    <footer className="border-t border-line bg-bg">
+      <div className="mx-auto grid max-w-[1080px] gap-10 px-[22px] py-14 md:grid-cols-[2fr_1fr_1fr] md:px-8">
         <div>
-          <Wordmark className="text-white" />
-          <p className="mt-3 max-w-[300px] text-[13.5px] leading-relaxed text-white/[0.86]">
+          <Wordmark />
+          <p className="mt-3 max-w-[300px] text-[13.5px] leading-relaxed text-ash">
             {site.footer.blurb}
           </p>
         </div>
         <div>
-          <p className="font-mono text-[9.5px] uppercase tracking-[0.17em] text-white/55">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ash-dim">
             {site.footer.headings.follow}
           </p>
           <ul className="mt-4 space-y-0.5">
-              <li>
-                <Link
-                  href="/who-am-i"
-                  className="flex items-center gap-2 py-[5px] text-[14px] text-white hover:text-[#FF6B6D]"
+            <li>
+              <Link
+                href="/who-am-i"
+                className="block py-[5px] text-[14px] text-ash transition-colors duration-200 hover:text-white"
+              >
+                {site.ui.whoAmI}
+              </Link>
+            </li>
+            {socials.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 py-[5px] text-[14px] text-ash transition-colors duration-200 hover:text-white"
                 >
-                  {site.ui.whoAmI}
-                </Link>
+                  {item.label}
+                  <ArrowUpRight size={11} className="opacity-55" />
+                </a>
               </li>
-              {socials.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 py-[5px] text-[14px] text-white hover:text-[#FF6B6D]"
-                  >
-                    {item.label}
-                    <ArrowUpRight size={11} className="opacity-55" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            ))}
+          </ul>
         </div>
         <div>
-          <p className="font-mono text-[9.5px] uppercase tracking-[0.17em] text-white/55">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ash-dim">
             {site.footer.headings.legal}
           </p>
           <ul className="mt-4 space-y-0.5">
@@ -53,7 +53,7 @@ export function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="flex items-center gap-2 py-[5px] text-[14px] text-white hover:text-[#FF6B6D]"
+                  className="block py-[5px] text-[14px] text-ash transition-colors duration-200 hover:text-white"
                 >
                   {item.label}
                 </Link>
@@ -62,13 +62,20 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="mx-auto flex max-w-[1120px] flex-col gap-3 border-t border-white/[0.09] px-[22px] py-6 md:flex-row md:items-end md:justify-between md:px-8">
-        <p className="text-[12px] text-white/[0.86]">
+      <div className="mx-auto flex max-w-[1080px] flex-col gap-3 border-t border-line-2 px-[22px] pt-5 pb-6 md:flex-row md:items-center md:justify-between md:px-8">
+        <p className="text-[11.5px] text-ash-dim">
           © {year} {site.brand.name}. {site.footer.copyright}
         </p>
-        <p className="max-w-[520px] text-[11.5px] text-white/[0.62]">
-          {site.footer.disclaimer}
-        </p>
+        <div className="flex flex-wrap items-center gap-3 text-[11.5px] text-ash-dim">
+          <p className="max-w-[420px]">{site.footer.disclaimer}</p>
+          <span aria-hidden className="hidden h-2.5 w-px bg-line md:inline-block" />
+          <Link
+            href="/login"
+            className="whitespace-nowrap transition-colors duration-200 hover:text-white"
+          >
+            Student login
+          </Link>
+        </div>
       </div>
     </footer>
   );

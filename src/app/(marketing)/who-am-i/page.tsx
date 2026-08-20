@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function WhoAmIPage() {
   return (
-    <article className="mx-auto w-full max-w-[1120px] px-[22px] pt-[128px] pb-24 md:px-8">
+    <article className="mx-auto w-full max-w-[1080px] px-[22px] pt-[128px] pb-24 md:px-8">
       <div className="grid items-start gap-10 min-[900px]:grid-cols-[.75fr_1.25fr] min-[900px]:gap-14">
         <div className="lg:sticky lg:top-[110px]">
           <StoryPortrait />
@@ -24,14 +24,14 @@ export default function WhoAmIPage() {
             as="h2"
             text={site.whoAmI.headline}
             accentWord={site.whoAmI.accentWord}
-            className="mt-[18px] font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-extrabold leading-[1.03] tracking-[-0.033em] text-ink"
+            className="mt-5 font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-[1.05] tracking-[-0.025em] text-white"
           />
-          <Reveal delay={0.08}>
+          <Reveal delay={0.05}>
             <div>
               {site.whoAmI.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph}
-                  className="mt-[18px] text-[17px] leading-[1.7] text-ink md:text-[18px]"
+                  className="mt-[18px] text-[16.5px] leading-[1.62] text-ash"
                 >
                   {paragraph}
                 </p>
@@ -40,7 +40,7 @@ export default function WhoAmIPage() {
           </Reveal>
         </div>
       </div>
-      <div className="mt-12 flex flex-col items-center">
+      <div className="mt-12 flex flex-col items-start">
         <div className="mb-12 h-px w-full max-w-[620px] bg-line" />
         <Button variant="primary" size="lg" href={site.whoAmI.cta.href}>
           {site.whoAmI.cta.label}

@@ -1,4 +1,3 @@
-import { Stagger, StaggerItem } from "@/components/motion";
 import { AccentHeading } from "@/components/ui/AccentHeading";
 import { Button } from "@/components/ui/Button";
 import { Frame } from "@/components/ui/Frame";
@@ -6,13 +5,13 @@ import { Section } from "@/components/ui/Section";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { site } from "@/content/site";
 import { priceParts } from "@/lib/money";
-import { Check, Info, Lock } from "lucide-react";
+import { Check, Lock } from "lucide-react";
 
 export function Offer() {
   const parts = priceParts(site.offer.price, site.offer.currency);
 
   return (
-    <Section id="offer" className="pt-0">
+    <Section id="offer">
       <SectionHead
         eyebrow={site.offer.eyebrow}
         split={
@@ -23,47 +22,43 @@ export function Offer() {
           />
         }
       />
-      <div className="mx-auto max-w-[600px]">
+      <div className="max-w-[560px]">
         <Frame>
-          <div className="p-8 md:p-10">
-            <div className="flex flex-wrap items-end gap-[11px]">
-              <p className="font-display text-[60px] font-extrabold leading-[0.92] tracking-[-0.048em] text-ink">
-                <sup className="relative -top-[0.38em] mr-0.5 text-[0.38em] font-bold">
+          <div className="p-7 md:p-8">
+            <div className="flex flex-wrap items-end gap-3">
+              <p className="font-display text-[52px] font-bold leading-none tracking-[-0.04em] text-white">
+                <sup className="relative -top-[0.4em] mr-0.5 text-[0.4em] font-bold">
                   {parts.symbol}
                 </sup>
                 {parts.value}
               </p>
-              <p className="pb-[7px] text-[14.5px] font-semibold text-ink">
-                {site.offer.note}
-              </p>
+              <p className="pb-2 text-[14px] text-ash-dim">{site.offer.note}</p>
             </div>
-            <div className="my-6 h-px bg-line" />
-            <Stagger className="grid gap-[13px]">
+            <div className="my-6 border-t border-line-2" />
+            <ul className="space-y-3.5">
               {site.offer.includes.map((item) => (
-                <StaggerItem key={item.lead} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-red-wash">
-                    <Check size={10} className="text-red-ink" />
-                  </span>
-                  <p className="text-[15px] leading-[1.5] text-ink">
-                    <b className="font-semibold">{item.lead}</b> {item.rest}
+                <li key={item.lead} className="flex items-start gap-3">
+                  <Check size={14} className="mt-1 shrink-0 text-red" />
+                  <p className="text-[14.5px] leading-[1.5] text-ash">
+                    <b className="font-semibold text-white">{item.lead}</b>{" "}
+                    {item.rest}
                   </p>
-                </StaggerItem>
+                </li>
               ))}
-            </Stagger>
-            <div className="mt-[26px]">
+            </ul>
+            <div className="mt-7">
               <Button variant="primary" size="lg" block href="/checkout">
                 {site.offer.cta}
               </Button>
             </div>
-            <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[13px] font-semibold text-ink">
-              <Info size={13} />
+            <p className="mt-4 text-center text-[13px] font-semibold text-white">
               {site.offer.refund}
             </p>
-            <p className="mx-auto mt-1.5 max-w-[380px] text-center text-[12.5px] text-ink">
+            <p className="mt-1 text-center text-[12.5px] text-ash-dim">
               {site.offer.refundDetail} {site.offer.statutory}
             </p>
-            <p className="mt-4 flex items-center justify-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.15em] text-ink">
-              <Lock size={11} />
+            <p className="mt-4 flex items-center justify-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-ash-dim">
+              <Lock size={12} />
               {site.offer.secure}
             </p>
           </div>
