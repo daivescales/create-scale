@@ -22,7 +22,7 @@ export function CheckoutEmbed({
   if (missing) {
     if (process.env.NODE_ENV !== "production") {
       return (
-        <p className="rounded-[10px] border border-red/40 bg-red-wash px-4 py-3 text-[13.5px] text-ink">
+        <p className="rounded-[8px] border border-red-line bg-red-wash px-4 py-3 text-[13.5px] text-ash">
           NEXT_PUBLIC_WHOP_PLAN_ID is missing.
         </p>
       );
@@ -35,7 +35,7 @@ export function CheckoutEmbed({
       );
     }
     return (
-      <p className="rounded-[10px] border border-red/40 bg-red-wash px-4 py-3 text-[13.5px] text-ink">
+      <p className="rounded-[8px] border border-red-line bg-red-wash px-4 py-3 text-[13.5px] text-ash">
         Checkout is not configured.
       </p>
     );
@@ -46,18 +46,16 @@ export function CheckoutEmbed({
       {!ready ? (
         <div
           aria-hidden
-          className="absolute inset-0 overflow-hidden rounded-[12px] bg-raised"
-        >
-          <span className="absolute inset-y-0 left-0 w-1/2 -translate-x-full skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/50 to-transparent [animation:shimmer_1.4s_ease_infinite]" />
-        </div>
+          className="absolute inset-0 animate-pulse rounded-[8px] bg-surface-2"
+        />
       ) : null}
       <WhopCheckoutEmbed
         planId={planId}
-        theme="light"
+        theme="dark"
         themeOptions={{
           accentColor: "#D91F22",
-          backgroundColor: "#FFFFFF",
-          borderRadius: 12,
+          backgroundColor: "#131316",
+          borderRadius: 8,
         }}
         returnUrl={`${siteUrl}/welcome`}
         onComplete={() => router.push("/welcome")}
