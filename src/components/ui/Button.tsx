@@ -14,7 +14,7 @@ const sizes = {
 } as const;
 
 const variants = {
-  primary: "bg-red-ink text-white hover:bg-red hover:-translate-y-[2px]",
+  primary: "bg-red-ink text-white hover:-translate-y-[2px]",
   quiet:
     "bg-surface text-white border border-line hover:border-red-line hover:-translate-y-[2px]",
   ghost: "text-ash hover:text-white",
