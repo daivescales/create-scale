@@ -3,6 +3,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Hero } from "@/components/sections/Hero";
 import { Inside } from "@/components/sections/Inside";
 import { Offer } from "@/components/sections/Offer";
+import { Steps } from "@/components/sections/Steps";
 import { site } from "@/content/site";
 
 export default function Home() {
@@ -31,6 +32,7 @@ export default function Home() {
       />
       <Hero />
       <Inside />
+      <Steps />
       <Offer />
       <FAQ />
       <FinalCTA />

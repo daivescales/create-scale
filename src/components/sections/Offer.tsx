@@ -22,17 +22,17 @@ export function Offer() {
           />
         }
       />
-      <div className="max-w-[560px]">
+      <div className="mx-auto max-w-[560px]">
         <Frame>
           <div className="p-7 md:p-8">
-            <div className="flex flex-wrap items-end gap-3">
-              <p className="font-display text-[52px] font-bold leading-none tracking-[-0.04em] text-white">
+            <div className="text-center">
+              <p className="font-display text-[54px] font-bold leading-none tracking-[-0.04em] text-white">
                 <sup className="relative -top-[0.4em] mr-0.5 text-[0.4em] font-bold">
                   {parts.symbol}
                 </sup>
                 {parts.value}
               </p>
-              <p className="pb-2 text-[14px] text-ash-dim">{site.offer.note}</p>
+              <p className="mt-2 text-[14px] text-ash-dim">{site.offer.note}</p>
             </div>
             <div className="my-6 border-t border-line-2" />
             <ul className="space-y-3.5">

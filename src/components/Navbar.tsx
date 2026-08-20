@@ -26,7 +26,7 @@ export function Navbar({ checkoutMode = false }: { checkoutMode?: boolean }) {
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <nav className="mx-auto flex h-full max-w-[1080px] items-center justify-between px-[22px] md:px-8">
+      <nav className="mx-auto flex h-full max-w-[1120px] items-center justify-between px-[22px] md:px-8">
         <Wordmark />
         {checkoutMode ? (
           <div className="flex items-center gap-4">

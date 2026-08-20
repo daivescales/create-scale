@@ -8,8 +8,8 @@ export function Footer() {
   const socials = site.footer.socials.filter((item) => item.href);
 
   return (
-    <footer className="border-t border-line bg-bg">
-      <div className="mx-auto grid max-w-[1080px] gap-10 px-[22px] py-14 md:grid-cols-[2fr_1fr_1fr] md:px-8">
+    <footer className="border-t border-line bg-black">
+      <div className="mx-auto grid max-w-[1120px] gap-10 px-[22px] py-14 md:grid-cols-[2fr_1fr_1fr] md:px-8">
         <div>
           <Wordmark />
           <p className="mt-3 max-w-[300px] text-[13.5px] leading-relaxed text-ash">
@@ -62,7 +62,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="mx-auto flex max-w-[1080px] flex-col gap-3 border-t border-line-2 px-[22px] pt-5 pb-6 md:flex-row md:items-center md:justify-between md:px-8">
+      <div className="mx-auto flex max-w-[1120px] flex-col gap-3 border-t border-line-2 px-[22px] pt-5 pb-6 md:flex-row md:items-center md:justify-between md:px-8">
         <p className="text-[11.5px] text-ash-dim">
           © {year} {site.brand.name}. {site.footer.copyright}
         </p>

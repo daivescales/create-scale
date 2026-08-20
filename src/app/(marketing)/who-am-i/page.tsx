@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function WhoAmIPage() {
   return (
-    <article className="mx-auto w-full max-w-[1080px] px-[22px] pt-[128px] pb-24 md:px-8">
+    <article className="mx-auto w-full max-w-[1120px] px-[22px] pt-[128px] pb-24 md:px-8">
       <div className="grid items-start gap-10 min-[900px]:grid-cols-[.75fr_1.25fr] min-[900px]:gap-14">
         <div className="lg:sticky lg:top-[110px]">
           <StoryPortrait />
@@ -31,7 +31,7 @@ export default function WhoAmIPage() {
               {site.whoAmI.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph}
-                  className="mt-[18px] text-[16.5px] leading-[1.62] text-ash"
+                  className="mt-[18px] text-[16.5px] leading-[1.68] text-ash"
                 >
                   {paragraph}
                 </p>

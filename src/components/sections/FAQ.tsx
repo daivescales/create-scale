@@ -25,7 +25,7 @@ export function FAQ() {
           />
         }
       />
-      <div className="max-w-[720px]">
+      <div className="mx-auto max-w-[720px]">
         {site.faq.items.map((item, index) => {
           const expanded = open === index;
           const panelId = `faq-panel-${index}`;

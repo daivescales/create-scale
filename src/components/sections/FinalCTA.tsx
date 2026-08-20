@@ -4,18 +4,16 @@ import { site } from "@/content/site";
 
 export function FinalCTA() {
   return (
-    <section className="border-y border-line bg-surface py-16">
-      <div className="mx-auto flex max-w-[1080px] flex-col gap-8 px-[22px] md:flex-row md:items-center md:justify-between md:px-8">
-        <div>
-          <AccentHeading
-            as="h2"
-            text={site.final.headline}
-            accentWord={site.final.accentWord}
-            className="max-w-[16ch] font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold text-white"
-          />
-          <p className="mt-2 text-[15px] text-ash">{site.final.sub}</p>
-        </div>
-        <div className="shrink-0">
+    <section className="bg-black py-16 text-center">
+      <div className="mx-auto max-w-[1120px] px-[22px] md:px-8">
+        <AccentHeading
+          as="h2"
+          text={site.final.headline}
+          accentWord={site.final.accentWord}
+          className="mx-auto max-w-[18ch] font-display text-[clamp(1.7rem,3.2vw,2.4rem)] font-bold text-balance text-white"
+        />
+        <p className="mt-3 text-[15.5px] text-ash">{site.final.sub}</p>
+        <div className="mt-7">
           <Button variant="primary" size="lg" href={site.final.cta.href}>
             {site.final.cta.label}
           </Button>
