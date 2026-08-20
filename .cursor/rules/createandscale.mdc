@@ -19,25 +19,26 @@ video watched, establish who Daive is, show what's included, and take the paymen
 NAMED, not explained. Never write copy that spells out the mechanism, the client type, or the
 step-by-step. If a section would let someone do it for free, the copy is wrong.
 
-## Colour — dark, ashy, one accent
---bg          #0D0D0F   page background. Ashy black, NOT pure #000
---surface     #131316   cards and panels
---surface-2   #191920   inputs, raised rows, hover fills
---line        #26262C   all 1px borders — a solid colour, never rgba white
---line-2      #1D1D22   inner dividers
+## Colour — graphite page, black and red accents
+--bg          #1D1E21   page background. A real grey. Not black, not near-black.
+--surface     #26272B   cards and panels
+--surface-2   #2E2F34   inputs, raised rows, hover fills
+--black       #0E0E10   BRAND BLACK — used only as an accent block: the VSL frame interior,
+                        module card thumbnails, the final CTA band, the footer. Never the page.
+--line        #33343A   all 1px borders — a solid colour, never rgba white
+--line-2      #2A2B30   inner dividers
 --white       #F5F5F6   headings, prices, key numbers
---ash         #A0A0A8   body copy — this is the DEFAULT text colour
---ash-dim     #7E7E88   mono labels, captions, meta
+--ash         #A8A8B0   body copy — the DEFAULT text colour
+--ash-dim     #9494A0   mono labels, captions, meta
 --red         #E8272A   borders, rules, icons, display accent words at 24px+
 --red-ink     #D91F22   any fill carrying white text (buttons, chips)
 --red-text    #FF3D40   small red text on dark
---red-line    rgba(232,39,42,.38)   accent hairlines
---red-wash    rgba(232,39,42,.10)   tinted panel backgrounds
+--red-line    rgba(232,39,42,.40)
+--red-wash    rgba(232,39,42,.12)
 
-Body copy is `--ash`, not white. Pure white paragraphs on a dark page read harsh and amateur.
-Reserve `--white` for headings, prices and things that must be loudest.
-Borders are the solid `--line`, never `rgba(255,255,255,.08)` — alpha-white borders muddy against
-the ash background and are a giveaway.
+Body copy is `--ash`, never white. Borders are the solid `--line`, never `rgba(255,255,255,…)`.
+Black is an accent that appears in four places and nowhere else. If the page background is anything
+other than `#1D1E21`, it is wrong.
 No blue, purple, teal, green, amber. No default Tailwind palette classes. No gradients as
 decoration — the only gradients permitted are inside the module thumbnail fallback and the
 lesson-player placeholder.
@@ -73,23 +74,22 @@ plainly wherever the policy appears. Do not invent any other exception.
 - Instrument Serif is removed from the project.
 
 ## Layout
-- Content max-width **1080px**. Text blocks ~620px. Padding 22px mobile / 32px desktop.
-- Section padding 72px mobile / 88px desktop.
-- Radii: chips 4px, cards and buttons 8px, large panels 10px. Nothing rounder than 10px.
-- **No shadows.** On a dark background they don't read; they just add haze. Hierarchy comes from
-  the background step (`--bg` → `--surface` → `--surface-2`) and from `--line` borders.
-- No grid backgrounds, no radial washes, no vignettes, no noise overlays, no decorative blobs.
-  The page background is a flat `--bg` everywhere.
+- **Centred.** Section headings, the hero, the three-step row and the offer card are all centred with
+  `mx-auto`. Body paragraphs inside a centred block get `max-w-[620px] mx-auto`. Card interiors stay
+  left-aligned — only the page-level rhythm is centred.
+- Content max-width **1120px**. Padding 22px mobile / 32px desktop.
+- Section padding 76px mobile / 96px desktop.
+- Radii: chips 4px, cards and buttons 8px, panels 10px. Nothing rounder.
+- No shadows. Hierarchy is `--bg` → `--surface` → `--surface-2` plus `--line` borders.
+- No grid backgrounds, radial washes, vignettes, noise or decorative blobs. The page is flat `--bg`.
 - **Keep it short.** The whole page is 7 blocks. Do not add sections. If asked to add one, ask what
   it replaces.
 
 ## Borders — one language for the whole site
 **Frame** — the VSL, the offer card, the checkout summary, the login card:
-  `border: 1px solid var(--line)` plus `border-top: 2px solid var(--red)`, radius 10px.
-  Static. No animation of any kind.
-**Card** — module cards, FAQ rows, checkout line items:
-  `border: 1px solid var(--line)`, radius 8px. On hover the border becomes `--red-line` and the card
-  lifts 2px. That is the entire interaction.
+  `border border-line border-t-2 border-t-red rounded-[10px]`, radius 10px, static.
+**Card** — module cards, FAQ rows, step cards, checkout line items:
+  `border border-line rounded-[8px] bg-surface`. Hover: border → `--red-line`, lift 2px. Nothing else.
 Never animate a border. No conic gradients, no rotating angles, no draw-on-hover, no comets, no glow
 layers. If a border moves, it is wrong.
 
@@ -127,5 +127,7 @@ price or a fake anchor · white text on `--red` · a new section nobody asked fo
 · a full-sweep rotating conic border (that was v3, it is gone) · any CTA that isn't "buy" ·
 · a refund, guarantee or money-back claim ·
 · any animated border · any glowing shadow · a grid or radial-gradient background · white body copy ·
-· `rgba(255,255,255,…)` borders · a radius over 10px · a login link in the header ·
+· `rgba(255,255,255,…)` borders · a radius over 10px ·
 · word-by-word headline animation · a pulsing dot ·
+· a page background that isn't #1D1E21 · black used as a page background · white body copy ·
+· a left-aligned section heading ·
