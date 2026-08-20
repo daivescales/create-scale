@@ -192,7 +192,7 @@ function SidebarBody({
               className="h-7 w-7 rounded-full object-cover"
             />
           ) : (
-            <span className="h-7 w-7 rounded-full bg-gradient-to-br from-red to-[#8E0F12]" />
+            <span className="h-7 w-7 rounded-full bg-surface-2" />
           )}
           <p className="truncate text-[13px] font-semibold">{session.name || "Member"}</p>
         </div>

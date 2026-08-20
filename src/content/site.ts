@@ -143,7 +143,7 @@ export const site = {
     eyebrow: "Who am I",
     headline: "I was a lazy Fortnite kid.",
     accentWord: "lazy",
-    photo: "/daive.jpg", // EDIT: a real photo of you
+    photo: "", // EDIT: a real photo of you (e.g. "/daive.jpg")
     paragraphs: [
       "For a long time my whole day was a game. I wasn't building anything and I was fine with that.",
       "Then I tried YouTube — not to be famous, just to see what happened. It opened my eyes to how much money was actually moving through online business, and how little of it reaches the people watching.",

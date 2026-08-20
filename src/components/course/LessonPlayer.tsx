@@ -60,17 +60,22 @@ export function LessonPlayer({ lessonId, videoUrl }: LessonPlayerProps) {
   };
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-line bg-ink">
+    <div className="relative aspect-video w-full overflow-hidden rounded-[10px] border border-line bg-[#08080A]">
       {!videoUrl ? (
-        <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden">
-          <Clapperboard size={36} className="text-red" />
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.3em] text-white/40">
-            {site.ui.comingSoon.toUpperCase()}
-          </p>
-          <span
+        <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-surface-2">
+          <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 h-px bg-red/50 [animation:scanline_3.6s_linear_infinite]"
+            className="absolute inset-0 opacity-50"
+            style={{
+              backgroundImage:
+                "linear-gradient(#26262C 1px,transparent 1px),linear-gradient(90deg,#26262C 1px,transparent 1px)",
+              backgroundSize: "22px 22px",
+            }}
           />
+          <Clapperboard size={36} className="relative text-red" />
+          <p className="relative mt-4 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-ash-dim">
+            {site.ui.comingSoon}
+          </p>
         </div>
       ) : embed ? (
         <iframe

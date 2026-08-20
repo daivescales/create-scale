@@ -7,7 +7,6 @@ import type { Lesson } from "@/content/course";
 import { useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 import { Check } from "lucide-react";
-import { motion } from "motion/react";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
@@ -64,18 +63,13 @@ export function LessonView({
         type="button"
         onClick={() => void patchLesson(lessonId, { completed: !done })}
         className={cn(
-          "mt-6 inline-flex items-center gap-2 rounded-xl px-[18px] py-[10px] text-sm font-semibold transition-all duration-300",
+          "mt-6 inline-flex items-center gap-2 rounded-[8px] px-4 py-2.5 text-[13.5px] font-semibold transition-[background-color,border-color,color] duration-200",
           done
             ? "bg-red-ink text-white"
-            : "border border-line bg-surface text-ash hover:border-[rgba(11,11,12,.2)]",
+            : "border border-line bg-surface text-ash hover:border-red-line",
         )}
       >
-        <motion.span
-          animate={{ scale: done ? 1 : 0.85 }}
-          transition={{ type: "spring", stiffness: 420, damping: 22 }}
-        >
-          <Check size={14} />
-        </motion.span>
+        <Check size={14} />
         {done ? site.ui.completed : site.ui.markComplete}
       </button>
       <div className="mt-10 grid gap-3 sm:grid-cols-2">

@@ -8,7 +8,7 @@ export const contentType = "image/png";
 async function loadInterTight() {
   try {
     const response = await fetch(
-      "https://cdn.jsdelivr.net/fontsource/fonts/inter-tight@latest/latin-800-normal.ttf",
+      "https://cdn.jsdelivr.net/fontsource/fonts/inter-tight@latest/latin-700-normal.ttf",
     );
     if (!response.ok) return null;
     return await response.arrayBuffer();
@@ -29,7 +29,7 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          background: "#FAFAF9",
+          background: "#0D0D0F",
           padding: "72px",
           position: "relative",
         }}
@@ -37,66 +37,53 @@ export default async function OpengraphImage() {
         <div
           style={{
             position: "absolute",
-            top: -80,
-            left: -40,
-            width: 520,
-            height: 520,
-            borderRadius: 999,
-            background: "rgba(232,39,42,0.12)",
-            filter: "blur(80px)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
             top: 0,
             left: 0,
             width: 6,
             height: "100%",
-            background: "#D91F22",
+            background: "#E8272A",
           }}
         />
-        <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          <svg
-            width="64"
-            height="83"
-            viewBox={MARK_VIEWBOX}
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <polygon fill="#E8272A" points={MARK_RED} />
-            <polygon fill="#0B0B0C" points={MARK_SECONDARY} />
-          </svg>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 88,
-              fontWeight: 800,
-              letterSpacing: -3,
-              color: "#0B0B0C",
-              fontFamily: font ? "Inter Tight" : "ui-sans-serif, system-ui, sans-serif",
-            }}
-          >
-            Create<span style={{ color: "#D91F22" }}>&</span>Scale
-          </div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 72,
+            fontWeight: 700,
+            letterSpacing: -2,
+            color: "#F5F5F6",
+            fontFamily: font ? "Inter Tight" : "ui-sans-serif, system-ui, sans-serif",
+          }}
+        >
+          Create<span style={{ color: "#E8272A" }}>&</span>Scale
         </div>
         <div
           style={{
             marginTop: 18,
-            fontSize: 28,
-            color: "#0B0B0C",
+            fontSize: 26,
+            color: "#A0A0A8",
             maxWidth: 820,
             fontFamily: "ui-sans-serif, system-ui, sans-serif",
           }}
         >
           {site.hero.headline}
         </div>
+        <svg
+          width="48"
+          height="62"
+          viewBox={MARK_VIEWBOX}
+          fill="none"
+          style={{ position: "absolute", right: 72, bottom: 72 }}
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <polygon fill="#E8272A" points={MARK_RED} />
+          <polygon fill="#F5F5F6" points={MARK_SECONDARY} />
+        </svg>
       </div>
     ),
     {
       ...size,
       fonts: font
-        ? [{ name: "Inter Tight", data: font, style: "normal", weight: 800 }]
+        ? [{ name: "Inter Tight", data: font, style: "normal", weight: 700 }]
         : undefined,
     },
   );
