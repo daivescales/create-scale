@@ -6,6 +6,8 @@ export type Cta = {
 export type InsideCard = {
   n: string;
   label: string;
+  line1: string;
+  line2: string;
   title: string;
   body: string;
   image: string;
@@ -39,7 +41,14 @@ export type Site = {
     headline: string;
     accentWord: string;
     sub: string;
+    pill: string;
     cards: readonly InsideCard[];
+  };
+  steps: {
+    eyebrow: string;
+    headline: string;
+    accentWord: string;
+    items: readonly { n: string; title: string; body: string }[];
   };
   offer: {
     eyebrow: string;
@@ -158,25 +167,49 @@ export const site = {
     headline: "Everything, for one price.",
     accentWord: "one",
     sub: "Named, not explained. The video walks you through exactly what each one covers.",
+    pill: "Included",
     cards: [
-      { n: "01", label: "Module 1", tex: "grid",
+      { n: "01", label: "Module 1", line1: "Client", line2: "Selection", tex: "grid",
         title: "Client Selection",
         body: "Who is actually worth building for — and who will waste three weeks of your life.", image: "" },
-      { n: "02", label: "Module 2", tex: "diag",
+      { n: "02", label: "Module 2", line1: "The", line2: "Approach", tex: "diag",
         title: "The Approach",
         body: "Getting a yes from people who ignore almost everyone. Word for word.", image: "" },
-      { n: "03", label: "Module 3", tex: "dots",
+      { n: "03", label: "Module 3", line1: "Product", line2: "Build", tex: "dots",
         title: "The Product Build",
         body: "Turning a yes into a finished digital product their brand can actually sell.", image: "" },
-      { n: "04", label: "Module 4", tex: "grid",
+      { n: "04", label: "Module 4", line1: "The", line2: "Payday", tex: "grid",
         title: "The Payday",
         body: "The part almost everyone gets wrong — and why it decides whether this is a job or an asset.", image: "" },
-      { n: "05", label: "Mentorship", tex: "diag",
+      { n: "05", label: "Mentorship", line1: "1:1", line2: "Mentorship", tex: "diag",
         title: "Direct Access To Me",
         body: "Inside Discord. Bring me the deal, the build, or the thing that isn't working.", image: "" },
-      { n: "06", label: "Community", tex: "dots",
+      { n: "06", label: "Community", line1: "The", line2: "Room", tex: "dots",
         title: "The Room",
         body: "Everyone in there is chasing the exact same outcome you are. That's the point.", image: "" },
+    ],
+  },
+
+  steps: {
+    eyebrow: "Getting in",
+    headline: "Three steps. Two minutes.",
+    accentWord: "Three",
+    items: [
+      {
+        n: "01",
+        title: "Watch the video",
+        body: "Nine minutes. It explains the model properly — what it is, who it works on, and what you'd actually be doing.",
+      },
+      {
+        n: "02",
+        title: "Pay through Whop",
+        body: "One payment on the checkout page. Nothing to install, no key to enter, no waiting on an email.",
+      },
+      {
+        n: "03",
+        title: "Log in with Whop",
+        body: "Come back here and hit log in. Your purchase is read automatically and the course unlocks.",
+      },
     ],
   },
 

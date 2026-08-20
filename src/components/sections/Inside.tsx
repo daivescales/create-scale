@@ -19,7 +19,7 @@ export function Inside() {
         }
         lead={site.inside.sub}
       />
-      <Stagger className="grid gap-3 sm:grid-cols-2 min-[980px]:grid-cols-3">
+      <Stagger className="grid gap-4 sm:grid-cols-2 min-[980px]:grid-cols-3">
         {site.inside.cards.map((card) => (
           <StaggerItem key={card.title}>
             <ModuleCard card={card} />
